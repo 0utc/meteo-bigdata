@@ -59,6 +59,7 @@
 | Location on disk | /srv/meteo-data/alhoceima_pfe.csv, /srv/meteo-data/clean/alhoceima.csv |
 | Location in HDFS | /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv (with `city` column) |
 | Replicated datasets (100 MB / 500 MB / 1 GB) | not generated |
+| MapReduce outputs (PFE data) | /meteo/output/mr/{day,month,year} (HDFS) |
 
 ### Services running / ports (SSH tunnel only)
 | Service | Port | Status |
@@ -68,7 +69,7 @@
 | Streamlit dashboard | 8501 | not running |
 
 ### Task status summary
-See `TASKS.md`. O1 done, O2 in progress. No B task logged yet.
+O1 done, O2 in progress, O3 done (PFE data). No B task logged yet.
 
 ### Open issues / blockers
 - Waiting for Bilal's multi-city dataset (B1).
@@ -134,4 +135,31 @@ See `TASKS.md`. O1 done, O2 in progress. No B task logged yet.
 **Next / handoff:**
 - Oussama: O3 MapReduce (daily, monthly, yearly).
 - Bilal: B1 multi-city dataset with columns `city` + the same 11 as the PFE CSV; confirm date range.
+
+### 2026-12-08 | Oussama | O3
+**Done:**
+- Hadoop Streaming (Python) daily, monthly and yearly aggregation per city, with combiner.
+- Ran the 3 jobs on YARN on the PFE dataset; all completed successfully.
+- Verified all three outputs against pandas on the full file: OK.
+- Screenshots taken for the article.
+
+**Found / decisions:**
+- Each job: 2 map tasks, 1 reduce task, 96433 map input records (with header).
+- Combine output / reduce output: day 4019/4018, month 133/132, year 12/11.
+- Annual mean temperature was highest (19.29 °C) and precipitation lowest (188.8 mm) in 2023, within 2015-2025.
+
+**Commands / paths / versions worth remembering:**
+- Run: cd ~/meteo-bigdata/mapreduce && bash run_mr.sh
+- Input: /meteo/clean/weather ; output: /meteo/output/mr/{day,month,year}/part-00000
+- TSV, no header: city, period, hours, temp avg/min/max, humidity avg/min/max, precip total, precip max hourly
+- Check: verify.py (inputs in /tmp/o3/)
+- Ran: hdfs dfs -chmod -R 775 /meteo/clean
+
+**Problems and fixes:**
+- None in the final runs.
+
+**Next / handoff:**
+- Oussama: O4 Hive.
+- Bilal: all city CSVs in /meteo/clean/weather need the same columns in the same order. MapReduce outputs are available for the dashboard.
+- Rerun O3 and verify once the multi-city data is loaded.
 

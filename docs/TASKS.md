@@ -12,7 +12,7 @@
 |---|---|---|
 | O1 | Server setup | done |
 | O2 | Data in HDFS | in progress |
-| O3 | MapReduce jobs | todo |
+| O3 | MapReduce jobs | done |
 | O4 | Hive analysis | todo |
 | O5 | Benchmarks | todo |
 | O6 | Article: infrastructure parts | todo |
@@ -31,11 +31,11 @@
 - [x] Screenshots of the NameNode UI for the article
 
 ### O3. MapReduce (Hadoop Streaming, Python)
-- [ ] Mapper/reducer: aggregation by **day** (avg/min/max temperature, humidity, precipitation)
-- [ ] Same by **month**
-- [ ] Same by **year**
-- [ ] Run scripts and short documentation in `mapreduce/`
-- [ ] Verify results against a pandas computation on a sample
+- [x] Mapper/reducer: aggregation by **day** (avg/min/max temperature, humidity, precipitation)
+- [x] Same by **month**
+- [x] Same by **year**
+- [x] Run scripts and short documentation in `mapreduce/`
+- [x] Verify results against a pandas computation on a sample
 
 ### O4. Hive
 - [ ] External tables on the HDFS data
