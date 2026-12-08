@@ -33,43 +33,47 @@
 ### Server
 | Item | Value |
 |---|---|
-| Provider / OS | Oracle Cloud, Canonical Ubuntu 24.04 Minimal, aarch64 (ARM) |
-| Resources | 2 OCPU, 12 GB RAM |
+| Provider / OS | Oracle Cloud, Ubuntu 24.04.5 LTS, aarch64 (ARM) |
+| Resources | 2 OCPU, 12 GB RAM, 4 GB swap, 45 GB disk |
 | Server IP | *(do not write it here if the repo becomes public; ask Oussama)* |
-| Oussama's Linux user | *(fill in, probably `ubuntu`)* |
-| Bilal's Linux user | `bilal` *(to be created, no sudo)* |
-| Shared data folder | `/srv/meteo-data/` *(to be created)* |
+| Oussama's Linux user | `ubuntu` (admin) |
+| Bilal's Linux user | `bilal` (created, no sudo, login verified) |
+| Shared data folder | `/srv/meteo-data/` (group `meteo`) |
 | Project folder (git clone) | `~/meteo-bigdata/` in each user's home |
+| Firewall | Only TCP 22 open to the internet (plus ICMP) |
 
-### Installed software (fill versions when installed)
+### Installed software
 | Software | Version | Install path | Status |
 |---|---|---|---|
-| Java | - | - | not installed |
-| Hadoop | planned 3.3.x | - | not installed |
-| Hive | planned 3.1.3 | - | not installed |
-| Spark | planned 3.5.x | - | not installed |
-| Python | 3.12 (system) | - | to check |
+| Java | OpenJDK 1.8.0_514 | /usr/lib/jvm/java-8-openjdk-arm64 | installed |
+| Hadoop | 3.3.6 | /opt/hadoop | installed, HDFS + YARN running |
+| Hive | 3.1.3 | /opt/hive (metastore: /opt/hive-metastore) | installed, tested |
+| Spark | 3.5.10 | /opt/spark | installed, tested (local and YARN) |
+| Python | 3.12.3 (system) | - | OK |
 
 ### Data
 | Item | Value |
 |---|---|
-| Real dataset | not collected yet (target: several Moroccan cities, 2000-2025) |
-| PFE dataset | Al Hoceima 2014-2024, 96,432 hourly rows (Bilal's old dataset, available as a fallback) |
-| Location in HDFS | - |
+| Real dataset (multi-city) | not collected yet |
+| PFE dataset | Al Hoceima, 2015-01-01 to 2025-12-31, 96,432 hourly rows |
+| Location on disk | /srv/meteo-data/alhoceima_pfe.csv, /srv/meteo-data/clean/alhoceima.csv |
+| Location in HDFS | /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv (with `city` column) |
 | Replicated datasets (100 MB / 500 MB / 1 GB) | not generated |
 
 ### Services running / ports (SSH tunnel only)
 | Service | Port | Status |
 |---|---|---|
-| NameNode UI | 9870 | not running |
-| YARN ResourceManager UI | 8088 | not running |
+| NameNode UI | 9870 | running |
+| YARN ResourceManager UI | 8088 | running |
 | Streamlit dashboard | 8501 | not running |
 
 ### Task status summary
-See `TASKS.md`. Nothing started yet.
+See `TASKS.md`. O1 done, O2 in progress. No B task logged yet.
 
 ### Open issues / blockers
-- None yet.
+- Waiting for Bilal's multi-city dataset (B1).
+- Bilal to confirm the date range (PFE docs said 2014-2024, file is 2015-2025).
+- Hadoop services must be started by hand after a reboot.
 
 ---
 
@@ -100,4 +104,34 @@ See `TASKS.md`. Nothing started yet.
 **Next / handoff:**
 - Oussama: create GitHub repo and invite Bilal; install Hadoop/Spark/Hive on the server (O1); create Bilal's user once he sends his SSH public key.
 - Bilal: generate an SSH key, send the `.pub` file to Oussama; start B1 (data collection scripts) locally while waiting for server access.
+
+### 2026-12-08 | Oussama | O1, O2
+**Done:**
+- Server set up: 4 GB swap, Java 8, Hadoop (HDFS + YARN, single node), Spark, Hive. Test jobs passed.
+- GitHub repo created and pushed; Bilal invited. User `bilal` (no sudo) created, SSH login verified.
+- Shared folder /srv/meteo-data (group meteo). Web UIs 9870 and 8088 work through SSH tunnel.
+- Loaded Bilal's PFE dataset into HDFS; fsck HEALTHY.
+
+**Found / decisions:**
+- PFE CSV covers 2015-01-01 to 2025-12-31 (not 2014-2024): 96,432 rows, no duplicate times, no empty fields.
+- Columns: time + 10 variables (dew_point_2m still present). Added a `city` column in the clean copy.
+- Replication factor 1 (single DataNode). Oracle security list: only TCP 22 open (plus ICMP).
+- Hive 3.x is end-of-life; kept 3.1.3 for HDP compatibility.
+- YARN jobs run as `ubuntu`, so Bilal's "no sudo" is not a strict barrier.
+
+**Commands / paths / versions worth remembering:**
+- Java 1.8.0_514, Hadoop 3.3.6, Spark 3.5.10, Hive 3.1.3, Python 3.12.3
+- /opt/hadoop, /opt/spark, /opt/hive; env in /etc/profile.d/meteo.sh
+- HDFS: /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv
+- YARN memory 6 GB; Spark default driver 2 GB (not enforced)
+- After reboot: start-dfs.sh && start-yarn.sh (never reformat the NameNode)
+- Hive uses embedded Derby: one session at a time
+
+**Problems and fixes:**
+- SSH timeout: fixed with Oracle "Connect public subnet to internet" quick action.
+- Slow Apache archive download: used dlcdn.apache.org for Hadoop.
+
+**Next / handoff:**
+- Oussama: O3 MapReduce (daily, monthly, yearly).
+- Bilal: B1 multi-city dataset with columns `city` + the same 11 as the PFE CSV; confirm date range.
 

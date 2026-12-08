@@ -10,25 +10,25 @@
 
 | ID | Task | Status |
 |---|---|---|
-| O1 | Server setup | todo |
-| O2 | Data in HDFS | todo |
+| O1 | Server setup | done |
+| O2 | Data in HDFS | in progress |
 | O3 | MapReduce jobs | todo |
 | O4 | Hive analysis | todo |
 | O5 | Benchmarks | todo |
 | O6 | Article: infrastructure parts | todo |
 
 ### O1. Server setup
-- [ ] Install Java, Hadoop (HDFS + YARN), Spark, Hive on the Oracle server (ARM-compatible versions)
-- [ ] Configure single-node (pseudo-distributed) Hadoop and verify with `jps`
-- [ ] Create Linux user for Bilal (no sudo, SSH key only) and shared group/folder
-- [ ] Cap Spark memory per user (about 3-4 GB driver)
-- [ ] Check that web UIs are reachable through SSH tunnel (NameNode 9870, YARN 8088)
-- [ ] Create the GitHub repo and invite Bilal
+- [x] Install Java, Hadoop (HDFS + YARN), Spark, Hive on the Oracle server (ARM-compatible versions)
+- [x] Configure single-node (pseudo-distributed) Hadoop and verify with `jps`
+- [x] Create Linux user for Bilal (no sudo, SSH key only) and shared group/folder
+- [x] Cap Spark memory per user (about 3-4 GB driver)
+- [x] Check that web UIs are reachable through SSH tunnel (NameNode 9870, YARN 8088)
+- [x] Create the GitHub repo and invite Bilal
 
 ### O2. Data in HDFS
-- [ ] Design HDFS directory layout (`/meteo/raw`, `/meteo/clean`, `/meteo/output`, `/meteo/models`)
+- [x] Design HDFS directory layout (`/meteo/raw`, `/meteo/clean`, `/meteo/output`, `/meteo/models`)
 - [ ] Load Bilal's dataset into HDFS, set the replication factor, check blocks with `hdfs fsck`
-- [ ] Screenshots of the NameNode UI for the article
+- [x] Screenshots of the NameNode UI for the article
 
 ### O3. MapReduce (Hadoop Streaming, Python)
 - [ ] Mapper/reducer: aggregation by **day** (avg/min/max temperature, humidity, precipitation)
