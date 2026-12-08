@@ -1,0 +1,103 @@
+# PROGRESS_LOG.md: Shared project memory
+
+> **Purpose:** this file is the single memory of the project. Anyone (Oussama, Bilal, or any Claude chat) who reads it must know exactly what has been done, what was found, and what state the server is in.
+> **Rule:** if it is not written here, it did not happen. Do not assume anything about the server that this file does not state.
+
+## How to use
+
+1. **Before working:** `git pull`, then read "Current state snapshot" and the last entries.
+2. **After each work session:** update the snapshot if something changed and **append** a new entry at the bottom of "Log" (never rewrite old entries).
+3. **Push right after editing** this file to avoid merge conflicts: `git add docs/PROGRESS_LOG.md && git commit -m "log: <short note>" && git push`.
+4. If you worked with a Claude chat, ask it: *"Write my PROGRESS_LOG entry for this session"* and paste the result here.
+
+### Entry template (copy it)
+
+```
+### YYYY-MM-DD | <Oussama or Bilal> | <task IDs, e.g. O1, B2>
+**Done:**
+- ...
+**Found / decisions:**
+- ...
+**Commands / paths / versions worth remembering:**
+- ...
+**Problems and fixes:**
+- ...
+**Next / handoff:**
+- ...
+```
+
+---
+
+## Current state snapshot (keep up to date)
+
+### Server
+| Item | Value |
+|---|---|
+| Provider / OS | Oracle Cloud, Canonical Ubuntu 24.04 Minimal, aarch64 (ARM) |
+| Resources | 2 OCPU, 12 GB RAM |
+| Server IP | *(do not write it here if the repo becomes public; ask Oussama)* |
+| Oussama's Linux user | *(fill in, probably `ubuntu`)* |
+| Bilal's Linux user | `bilal` *(to be created, no sudo)* |
+| Shared data folder | `/srv/meteo-data/` *(to be created)* |
+| Project folder (git clone) | `~/meteo-bigdata/` in each user's home |
+
+### Installed software (fill versions when installed)
+| Software | Version | Install path | Status |
+|---|---|---|---|
+| Java | - | - | not installed |
+| Hadoop | planned 3.3.x | - | not installed |
+| Hive | planned 3.1.3 | - | not installed |
+| Spark | planned 3.5.x | - | not installed |
+| Python | 3.12 (system) | - | to check |
+
+### Data
+| Item | Value |
+|---|---|
+| Real dataset | not collected yet (target: several Moroccan cities, 2000-2025) |
+| PFE dataset | Al Hoceima 2014-2024, 96,432 hourly rows (Bilal's old dataset, available as a fallback) |
+| Location in HDFS | - |
+| Replicated datasets (100 MB / 500 MB / 1 GB) | not generated |
+
+### Services running / ports (SSH tunnel only)
+| Service | Port | Status |
+|---|---|---|
+| NameNode UI | 9870 | not running |
+| YARN ResourceManager UI | 8088 | not running |
+| Streamlit dashboard | 8501 | not running |
+
+### Task status summary
+See `TASKS.md`. Nothing started yet.
+
+### Open issues / blockers
+- None yet.
+
+---
+
+## Decisions already made
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-08 | Project 8 (weather analysis and forecasting) chosen by Oussama Aissati and Bilal Afallah | Bilal already did a similar PFE |
+| 2026-12-08 | Oracle cloud server is the single main environment for both; Bilal's Hortonworks HDP (Hadoop 3.0.1, Hive 3.1.0, Spark 2.3.1) is fallback only | Spark 2.3.1 vs 3.5.x incompatibilities; benchmarks must run on one machine |
+| 2026-12-08 | Code limited to PySpark DataFrame API and standard HiveQL | Compatibility with HDP fallback |
+| 2026-12-08 | Replicated data is allowed for scalability tests only and must be labelled as replicated in the article | Fabricated results are forbidden |
+| 2026-12-08 | Single-node Hadoop: parallelism studied via cores/executors, not nodes | 2 OCPU and 12 GB RAM only |
+| 2026-12-08 | Task split agreed: Oussama = infrastructure, MapReduce, Hive, benchmarks; Bilal = data, ML, dashboard | See `TASKS.md` |
+
+---
+
+## Log (append new entries at the bottom)
+
+### 2026-12-08 | Oussama | Planning
+**Done:**
+- Analysed the project sheet (project 8) and Bilal's PFE architecture.
+- Task split, folder structure, environment decision and access model agreed with Bilal.
+- Created `PROJECT.md`, `TASKS.md`, `PROGRESS_LOG.md`, `SSH_GUIDE.md`.
+
+**Found / decisions:**
+- See "Decisions already made" above.
+
+**Next / handoff:**
+- Oussama: create GitHub repo and invite Bilal; install Hadoop/Spark/Hive on the server (O1); create Bilal's user once he sends his SSH public key.
+- Bilal: generate an SSH key, send the `.pub` file to Oussama; start B1 (data collection scripts) locally while waiting for server access.
+
