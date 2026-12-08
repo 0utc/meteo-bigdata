@@ -60,6 +60,7 @@
 | Location in HDFS | /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv (with `city` column) |
 | Replicated datasets (100 MB / 500 MB / 1 GB) | not generated |
 | MapReduce outputs (PFE data) | /meteo/output/mr/{day,month,year} (HDFS) |
+| Hive results (PFE data) | /meteo/output/hive/ (HDFS), hive/results/*.tsv (repo) |
 
 ### Services running / ports (SSH tunnel only)
 | Service | Port | Status |
@@ -69,7 +70,7 @@
 | Streamlit dashboard | 8501 | not running |
 
 ### Task status summary
-O1 done, O2 in progress, O3 done (PFE data). No B task logged yet.
+See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per-city comparison waiting for data). No B task logged yet.
 
 ### Open issues / blockers
 - Waiting for Bilal's multi-city dataset (B1).
@@ -163,3 +164,24 @@ O1 done, O2 in progress, O3 done (PFE data). No B task logged yet.
 - Bilal: all city CSVs in /meteo/clean/weather need the same columns in the same order. MapReduce outputs are available for the dashboard.
 - Rerun O3 and verify once the multi-city data is loaded.
 
+### 2026-12-08 | Oussama | O4
+**Done:**
+- Created Hive database `meteo`, external table `weather_hourly` and view `weather`.
+- Ran queries: yearly/monthly temperature, yearly humidity and rainfall, seasonal, extremes, city comparison.
+- Exported results to hive/results/*.tsv.
+
+**Found / decisions:**
+- Row count 96432. Yearly temperature, rain totals and max hourly rain match MapReduce.
+- Rainy day = daily total >= 1 mm; seasons DJF/MAM/JJA/SON (December in its calendar year).
+- 2015-2025 range: yearly rain 188.8 mm (2023) to 437.1 mm (2018); rainy days 32 (2017) to 77 (2018).
+
+**Commands / paths / versions worth remembering:**
+- Run: cd ~/meteo-bigdata/hive && bash run_hive.sh
+- HDFS results: /meteo/output/hive/<name>
+
+**Problems and fixes:**
+- `column` not installed: used `expand -t 14`.
+
+**Next / handoff:**
+- Oussama: O5 benchmarks.
+- Bilal: dashboard can use hive/results/*.tsv. Rerun run_hive.sh after multi-city data is loaded.

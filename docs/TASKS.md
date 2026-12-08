@@ -13,7 +13,7 @@
 | O1 | Server setup | done |
 | O2 | Data in HDFS | in progress |
 | O3 | MapReduce jobs | done |
-| O4 | Hive analysis | todo |
+| O4 | Hive analysis | in progress |
 | O5 | Benchmarks | todo |
 | O6 | Article: infrastructure parts | todo |
 
@@ -38,11 +38,11 @@
 - [x] Verify results against a pandas computation on a sample
 
 ### O4. Hive
-- [ ] External tables on the HDFS data
-- [ ] Queries: monthly and yearly temperature trends
-- [ ] Queries: humidity and rainfall analysis (totals, rainy days, extremes)
+- [x] External tables on the HDFS data
+- [x] Queries: monthly and yearly temperature trends
+- [x] Queries: humidity and rainfall analysis (totals, rainy days, extremes)
 - [ ] Queries: seasonal comparison and per-city comparison
-- [ ] Save query results for the dashboard and the article
+- [x] Save query results for the dashboard and the article
 
 ### O5. Benchmarks
 - [ ] Generate replicated datasets (about 100 MB, 500 MB, 1 GB), labelled as replicated
