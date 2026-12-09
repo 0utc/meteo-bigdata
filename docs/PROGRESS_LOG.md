@@ -58,7 +58,7 @@
 | PFE dataset | Al Hoceima, 2015-01-01 to 2025-12-31, 96,432 hourly rows |
 | Location on disk | /srv/meteo-data/alhoceima_pfe.csv, /srv/meteo-data/clean/alhoceima.csv |
 | Location in HDFS | /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv (with `city` column) |
-| Replicated datasets (100 MB / 500 MB / 1 GB) | not generated |
+| Replicated datasets (100 MB / 500 MB / 1 GB) | generated: /meteo/bench/replicated_{100,500,1024}mb (HDFS), labelled replicated |
 | MapReduce outputs (PFE data) | /meteo/output/mr/{day,month,year} (HDFS) |
 | Hive results (PFE data) | /meteo/output/hive/ (HDFS), hive/results/*.tsv (repo) |
 
@@ -70,7 +70,7 @@
 | Streamlit dashboard | 8501 | not running |
 
 ### Task status summary
-See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per-city comparison waiting for data). No B task logged yet.
+See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per-city comparison waiting for data), O5 in progress (MLlib timing waiting for B3). No B task logged yet.
 
 ### Open issues / blockers
 - Waiting for Bilal's multi-city dataset (B1).
@@ -185,3 +185,28 @@ See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per
 **Next / handoff:**
 - Oussama: O5 benchmarks.
 - Bilal: dashboard can use hive/results/*.tsv. Rerun run_hive.sh after multi-city data is loaded.
+
+### 2026-12-09 | Oussama | O5
+**Done:**
+- Generated REPLICATED datasets in HDFS (/meteo/bench/replicated_{100,500,1024}mb): 14 / 70 / 143 copies of the PFE data, 1,350,048 / 6,750,240 / 13,789,776 rows. Copy k has city "<city>_rNNNN". fsck HEALTHY.
+- Benchmarked the same daily aggregation: MapReduce (Streaming Python), Hive, Spark on YARN (2 executors x 1 core), Spark local[1], Spark local[2]. 3 sizes x 3 runs each.
+- Summary and figures generated (summary.csv, fig_time_vs_size.png, fig_spark_cores.png).
+
+**Found / decisions:**
+- Output rows identical across engines: 56,252 / 281,260 / 574,574 (copies x 4018 days).
+- Mean seconds at 100 / 500 / 1024 MB: MR 37.4 / 83.6 / 151.3; Hive 46.0 / 53.6 / 72.8; Spark YARN 51.6 / 59.4 / 70.5; Spark local[1] 19.9 / 34.4 / 52.3; Spark local[2] 19.0 / 27.4 / 37.9. Std <= 1.9 s.
+- Spark local[1] -> local[2] speedup: 1.05 / 1.26 / 1.38.
+- Hive and Spark on YARN have a high fixed startup cost; MR grows fastest (x4.0 for x10.2 data). MR mapper/reducer are Python Streaming, Hive/Spark are JVM: implementation comparison, not framework only.
+- Settings: 2 reducers / shuffle partitions in all engines; times are wall-clock including startup; page cache not cleared. Server confirmed idle by both teammates.
+
+**Commands / paths / versions worth remembering:**
+- Generate: python3 benchmarks/generate_replicated.py INPUT.csv SIZE_MB | hdfs dfs -put - PATH
+- Run: bash benchmarks/run_bench.sh "100 500 1024" 3 (ENGINES=hive to run a subset); then python3 benchmarks/summarize.py
+- Results: benchmarks/results_20261209_0938.csv
+
+**Problems and fixes:**
+- First Hive run returned 1 extra row per size: CREATE TABLE ... LIKE did not copy skip.header.line.count, so the header counted as data. Fixed with ALTER TABLE ... SET TBLPROPERTIES in run_bench.sh; Hive rerun. Old Hive rows kept in benchmarks/excluded_hive_header_bug.csv.
+
+**Next / handoff:**
+- Oussama: O6 article (infrastructure side).
+- Bilal: MLlib training time per model (B3) goes into O5 once available, measured on an idle server.

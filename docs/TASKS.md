@@ -14,7 +14,7 @@
 | O2 | Data in HDFS | in progress |
 | O3 | MapReduce jobs | done |
 | O4 | Hive analysis | in progress |
-| O5 | Benchmarks | todo |
+| O5 | Benchmarks | in progress |
 | O6 | Article: infrastructure parts | todo |
 
 ### O1. Server setup
@@ -45,12 +45,12 @@
 - [x] Save query results for the dashboard and the article
 
 ### O5. Benchmarks
-- [ ] Generate replicated datasets (about 100 MB, 500 MB, 1 GB), labelled as replicated
-- [ ] Same aggregation task in MapReduce vs Hive vs Spark on each size
-- [ ] Spark with 1 core vs 2 cores (`local[1]`, `local[2]`, or executors)
+- [x] Generate replicated datasets (about 100 MB, 500 MB, 1 GB), labelled as replicated
+- [x] Same aggregation task in MapReduce vs Hive vs Spark on each size
+- [x] Spark with 1 core vs 2 cores (`local[1]`, `local[2]`, or executors)
 - [ ] MLlib training time per model
-- [ ] Each measurement repeated at least 3 times; results as CSV in `benchmarks/`
-- [ ] Figures and tables for the article
+- [x] Each measurement repeated at least 3 times; results as CSV in `benchmarks/`
+- [x] Figures and tables for the article
 
 ### O6. Article (infrastructure side)
 - [ ] IEEE LaTeX template setup in `article/`
