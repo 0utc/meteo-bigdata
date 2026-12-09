@@ -1,0 +1,10 @@
+size_mb,engine,run,seconds,output_rows,status,data
+100,hive,1,45.7,56252,ok,replicated
+500,hive,1,54.2,281260,ok,replicated
+1024,hive,1,72.2,574574,ok,replicated
+100,hive,2,45.9,56252,ok,replicated
+500,hive,2,52.9,281260,ok,replicated
+1024,hive,2,74.1,574574,ok,replicated
+100,hive,3,46.4,56252,ok,replicated
+500,hive,3,53.8,281260,ok,replicated
+1024,hive,3,72.2,574574,ok,replicated
