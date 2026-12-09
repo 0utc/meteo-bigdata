@@ -5,6 +5,7 @@
 # Time = wall clock of the whole command, including startup.
 # Output: results_<date>.csv in this folder; job logs in logs/
 # Usage : bash run_bench.sh "100 500 1024" 3
+#         ENGINES=hive bash run_bench.sh "100 500 1024" 3   (subset of engines)
 set -uo pipefail
 cd "$(dirname "$0")"
 SIZES=${1:-"100 500 1024"}
@@ -18,7 +19,8 @@ hdfs dfs -cat /meteo/clean/weather/alhoceima.csv | sed -n 1p > header.csv
 # external tables (not timed)
 for s in $SIZES; do
   hive -e "CREATE EXTERNAL TABLE IF NOT EXISTS meteo.bench_${s}mb
-           LIKE meteo.weather_hourly LOCATION '/meteo/bench/replicated_${s}mb';" \
+           LIKE meteo.weather_hourly LOCATION '/meteo/bench/replicated_${s}mb';
+           ALTER TABLE meteo.bench_${s}mb SET TBLPROPERTIES ('skip.header.line.count'='1');" \
     > logs/create_${s}.log 2>&1 || { echo "table creation failed"; exit 1; }
 done
 
@@ -47,7 +49,7 @@ job() {  # $1 = engine, $2 = size
 echo "size_mb,engine,run,seconds,output_rows,status,data" > "$CSV"
 for r in $(seq 1 "$RUNS"); do
   for s in $SIZES; do
-    for e in mr hive spark_yarn spark_local1 spark_local2; do
+    for e in ${ENGINES:-mr hive spark_yarn spark_local1 spark_local2}; do
       hdfs dfs -rm -r -f -skipTrash $OUT > /dev/null
       start=$(date +%s.%N)
       if job $e $s > logs/${e}_${s}_run${r}.log 2>&1; then st=ok; else st=FAIL; fi
