@@ -1,0 +1,16 @@
+size_mb,engine,run,seconds,output_rows,status,data
+574,mr,1,192.9,337847,ok,real
+574,hive,1,59.9,337847,ok,real
+574,spark_yarn,1,64.8,337847,ok,real
+574,spark_local1,1,38.0,337847,ok,real
+574,spark_local2,1,30.4,337847,ok,real
+574,mr,2,194.1,337847,ok,real
+574,hive,2,59.0,337847,ok,real
+574,spark_yarn,2,61.6,337847,ok,real
+574,spark_local1,2,37.5,337847,ok,real
+574,spark_local2,2,30.0,337847,ok,real
+574,mr,3,192.1,337847,ok,real
+574,hive,3,58.9,337847,ok,real
+574,spark_yarn,3,62.9,337847,ok,real
+574,spark_local1,3,39.5,337847,ok,real
+574,spark_local2,3,30.9,337847,ok,real
