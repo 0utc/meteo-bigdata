@@ -32,7 +32,7 @@ Our contributions are: (i) a reproducible pipeline on a small ARM server; (ii) a
 
 \section{Methodology and Proposed Architecture}
 \subsection{Data}
-We use hourly data from NASA POWER~\cite{power}, a satellite and reanalysis based product (not station measurements). Timestamps are in Local Solar Time, the default of the hourly API. The cleaned dataset has 37 cities and 219\,144 hourly timestamps per city, for 8\,108\,328 rows (574~MB). One city (Tan-Tan) was excluded because its download was incomplete. Duplicates were removed, missing values are left empty, surface pressure was converted from kPa to hPa and wind speed from m/s to km/h.
+We use hourly data from NASA POWER~\cite{power}, a satellite and reanalysis based product (not station measurements). Timestamps are in Local Solar Time, the default of the hourly API. The cleaned dataset has 37 cities and 219\,144 hourly timestamps per city, for 8\,108\,328 rows (574~MB). One city (Tan-Tan) was excluded because its download was incomplete. Duplicates were removed, missing values are left empty, surface pressure was converted from kPa to hPa and wind speed from m/s to km/h. Because the product is gridded, nearby cities can share the same values: Azrou and Ifrane, and likewise Berrechid, Casablanca and Mohammedia, have identical yearly temperature and rainfall statistics, which leaves 34 distinct series for these variables.
 
 \subsection{Architecture}
 Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, outputs and models. YARN~\cite{yarn} schedules the MapReduce, Hive and Spark jobs.
@@ -142,7 +142,9 @@ GBT (20 iterations) & 100\% & 458.6 & 3.7\\
 Table~\ref{tab:train} reports fitting time only, with the training data cached beforehand. The 10\% and 100\% runs use different numbers of trees or iterations, so they are not a strict data-size comparison.
 
 \subsection{Climate Trends}
-\todo{from the 37-city Hive results}
+We average the yearly Hive results over the 34 distinct series and fit a least-squares linear trend over 2001--2025. Mean annual temperature rises by 0.44~$^\circ$C per decade ($p=0.004$). The trend is positive for all 34 series and significant ($p<0.05$) for 28 of them, ranging from 0.03 (Dakhla) to 0.92~$^\circ$C per decade (Taza). The four warmest years are the last four (2022--2025), and the mean rises from 18.37~$^\circ$C in 2001--2010 to 18.99~$^\circ$C in 2016--2025.
+
+Rainfall shows high year-to-year variability, from 236~mm (2023) to 727~mm (2010) on average. Its trend of $-21$~mm per decade is not significant ($p=0.55$): 24 series decrease, 10 increase, and only 2 trends are significant. The number of rainy days decreases in all series (on average $-4.1$ per decade), but the trend of the average is not significant either ($p=0.24$). These results describe a gridded product over 25 years; the tests ignore autocorrelation and multiple testing, so they are indications and not climate attribution.
 
 \subsection{Forecasting Accuracy}
 \todo{Bilal}
