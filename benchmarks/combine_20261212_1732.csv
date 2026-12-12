@@ -1,0 +1,4 @@
+size_mb,engine,run,seconds,output_rows,status,data
+574,mr_combine,1,103.0,337847,ok,real
+574,mr_combine,2,102.3,337847,ok,real
+574,mr_combine,3,117.1,337847,ok,real

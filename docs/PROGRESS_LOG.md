@@ -289,3 +289,18 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 **Next / handoff:**
 - Oussama: O6 article (infrastructure side).
 - Bilal: use these MLlib times in the article instead of the indicative ones.
+
+### 2026-12-12 | Oussama | O5 (small files test)
+**Done:**
+- MapReduce daily aggregation on REAL data with CombineTextInputFormat (split max 128 MB), 3 runs.
+
+**Found / decisions:**
+- Runs: 103.0, 102.3, 117.1 s; mean 107.5, std 8.4; 337,847 output rows each.
+- Map splits 37 -> 5; mean time 193.0 -> 107.5 s (1.8x faster). Small files were a major cost for MapReduce.
+- Settings otherwise the same as run_real.sh (2 reducers).
+
+**Commands / paths / versions worth remembering:**
+- benchmarks/run_combine.sh ; results in benchmarks/combine_*.csv
+
+**Next / handoff:**
+- Oussama: O6 article.
