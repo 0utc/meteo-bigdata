@@ -47,7 +47,7 @@ Rules: plagiarism and **fabrication of experimental results are strictly forbidd
 
 Bilal already built a similar pipeline with scikit-learn and Kafka. It is the **baseline** and a source of reusable code.
 
-- Data: Open-Meteo API, Al Hoceima, 2014-2024, hourly, **96,432 rows**, 9 weather variables (Dew_Point dropped).
+- Data: Open-Meteo API, Al Hoceima, 2015-2025, hourly, **96,432 rows**, 9 weather variables (Dew_Point dropped).
 - Preprocessing: cleaning, Year/Month/Day/Hour columns.
 - Feature engineering: selective lags `[24, 48, 120, 240, 360, 480, 720]` hours, target = temperature at **H+1**, `RobustScaler`, chronological 80/20 split (`shuffle=False`).
 - Models: XGBoost, Random Forest, KNN, Linear Regression; metrics R², MAE, MSE.
@@ -60,7 +60,7 @@ Bilal already built a similar pipeline with scikit-learn and Kafka. It is the **
 
 ```mermaid
 flowchart LR
-    A[Open-Meteo API<br/>multi-city CSV] --> B[Local CSV<br/>data/]
+    A[NASA POWER API<br/>multi-city CSV] --> B[Local CSV<br/>data/]
     B --> C[(HDFS<br/>/meteo/raw)]
     C --> D[MapReduce<br/>Hadoop Streaming Python<br/>daily / monthly / yearly aggregates]
     C --> E[Hive external tables<br/>temperature, humidity, rainfall analysis]
@@ -101,7 +101,7 @@ Hadoop 3.0.1, Hive 3.1.0, **Spark 2.3.1** (Python 3.7 max). Used only for small 
 
 ## 7. Data
 
-- **Real data:** Open-Meteo hourly historical data for several Moroccan cities (Al Hoceima, Fes, Nador, Casablanca, ...) over a long range (target 2000-2025), aiming at several million rows.
+- **Real data:** NASA POWER hourly data (satellite/reanalysis based, Local Solar Time) for 37 Moroccan cities, 2001-2025, 8,108,328 rows (about 574 MB). It replaces Open-Meteo, whose daily request limit blocked the download.
 - **Replicated data:** for scalability tests only, the real dataset is replicated to approximately **100 MB / 500 MB / 1 GB**. The article must **clearly state this data is replicated**, not real.
 - Raw files in `data/` are never edited. Cleaned files are written separately.
 - Large data files are **not committed to GitHub** (listed in `.gitignore`); they live in `/srv/meteo-data/` on the server.
@@ -128,7 +128,7 @@ meteo-bigdata/
 ├── README.md          (install and run instructions, graded)
 ├── .gitignore
 ├── docs/              (PROJECT.md, TASKS.md, PROGRESS_LOG.md, SSH_GUIDE.md)
-├── ingestion/         (Open-Meteo download scripts)
+├── ingestion/         (NASA POWER download and cleaning scripts)
 ├── mapreduce/         (mapper.py, reducer.py, run scripts)
 ├── hive/              (.hql files)
 ├── spark_ml/          (feature engineering, training, evaluation, prediction)
