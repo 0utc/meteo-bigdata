@@ -11,9 +11,9 @@
 | ID | Task | Status |
 |---|---|---|
 | O1 | Server setup | done |
-| O2 | Data in HDFS | in progress |
+| O2 | Data in HDFS | done |
 | O3 | MapReduce jobs | done |
-| O4 | Hive analysis | in progress |
+| O4 | Hive analysis | done |
 | O5 | Benchmarks | in progress |
 | O6 | Article: infrastructure parts | todo |
 
@@ -27,7 +27,7 @@
 
 ### O2. Data in HDFS
 - [x] Design HDFS directory layout (`/meteo/raw`, `/meteo/clean`, `/meteo/output`, `/meteo/models`)
-- [ ] Load Bilal's dataset into HDFS, set the replication factor, check blocks with `hdfs fsck`
+- [x] Load Bilal's dataset into HDFS, set the replication factor, check blocks with `hdfs fsck`
 - [x] Screenshots of the NameNode UI for the article
 
 ### O3. MapReduce (Hadoop Streaming, Python)
@@ -41,7 +41,7 @@
 - [x] External tables on the HDFS data
 - [x] Queries: monthly and yearly temperature trends
 - [x] Queries: humidity and rainfall analysis (totals, rainy days, extremes)
-- [ ] Queries: seasonal comparison and per-city comparison
+- [x] Queries: seasonal comparison and per-city comparison
 - [x] Save query results for the dashboard and the article
 
 ### O5. Benchmarks

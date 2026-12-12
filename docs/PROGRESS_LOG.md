@@ -59,8 +59,8 @@
 | Location on disk | /srv/meteo-data/alhoceima_pfe.csv, /srv/meteo-data/clean/alhoceima.csv |
 | Location in HDFS | /meteo/clean/weather (37 city files, NASA POWER); /meteo/raw/alhoceima_pfe.csv kept |
 | Replicated datasets (100 MB / 500 MB / 1 GB) | generated: /meteo/bench/replicated_{100,500,1024}mb (HDFS), labelled replicated |
-| MapReduce outputs (PFE data) | /meteo/output/mr/{day,month,year} (HDFS) |
-| Hive results (PFE data) | /meteo/output/hive/ (HDFS), hive/results/*.tsv (repo) |
+| MapReduce outputs (37 cities) | /meteo/output/mr/{day,month,year} (HDFS) |
+| Hive results (37 cities) | /meteo/output/hive/ (HDFS), hive/results/*.tsv (repo) |
 
 ### Services running / ports (SSH tunnel only)
 | Service | Port | Status |
@@ -70,11 +70,10 @@
 | Streamlit dashboard | 8501 | not running |
 
 ### Task status summary
-See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per-city comparison waiting for data), O5 in progress (MLlib timing waiting for B3). No B task logged yet.
+See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 done, B4 and B6 in progress.
 
 ### Open issues / blockers
-- O3 MapReduce must be re-run on the new 37-city data (the old output is single-city and obsolete).
-- Time standard of the NASA timestamps (UTC or local solar time) not verified.
+- O5 scripts need updating for the new data (deleted alhoceima.csv, city is now the last column).
 - Hadoop services must be started by hand after a reboot.
 
 ---
@@ -248,3 +247,26 @@ See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per
 - Oussama, O4: Hive external table with 11 columns: time STRING, temperature_2m, relative_humidity_2m, surface_pressure, wind_speed_10m, precipitation, cloud_cover, wind_direction_10m, shortwave_radiation, dew_point_2m (all DOUBLE), city STRING. Comma-separated, each file has a header line (`skip.header.line.count`=1), an empty field is a missing value.
 - Oussama, O5: generate the replicated datasets from the new data (574 MB for the real data; label them as replicated). The training times above are indicative; please re-measure when the server is idle (3 repetitions).
 - Bilal: dashboard (B4, waiting for the MapReduce output), `b3c_predictions.py` (predictions of all models, not run yet), article ML sections (B6).
+
+### 2026-12-12 | Oussama | O2, O3, O4
+**Done:**
+- O2: checked the 37-city data in HDFS with fsck.
+- O3: re-ran day, month and year MapReduce jobs on the 37-city data; verified against pandas.
+- O4: recreated the Hive table and view for the new column order; re-ran all queries and exported results.
+
+**Found / decisions:**
+- /meteo/clean/weather: 574.0 MB, HEALTHY, replication 1, no missing or corrupt blocks.
+- MR rows = pandas rows: day 337,847, month 11,100, year 925 (all OK).
+- Hive: 8,108,328 rows, 37 cities. Yearly temperature (avg/min/max) and rain totals match MapReduce (925 city-years).
+- NASA timestamps are in Local Solar Time: the download script sets no time-standard and the NASA POWER hourly API defaults to LST (from its documentation). State this in the article.
+
+**Commands / paths / versions worth remembering:**
+- cd mapreduce && bash run_mr.sh ; python3 verify.py (inputs in /tmp/o3/)
+- cd hive && bash run_hive.sh
+
+**Problems and fixes:**
+- verify.py shows a harmless DtypeWarning (repeated header lines in the concatenated input).
+
+**Next / handoff:**
+- Oussama: O5 (update benchmark scripts, MLlib timing), then O6.
+- Bilal: MR and Hive outputs for 37 cities are ready for the dashboard.
