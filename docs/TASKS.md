@@ -15,7 +15,7 @@
 | O3 | MapReduce jobs | done |
 | O4 | Hive analysis | done |
 | O5 | Benchmarks | done |
-| O6 | Article: infrastructure parts | in progress |
+| O6 | Article: infrastructure parts | done |
 
 ### O1. Server setup
 - [x] Install Java, Hadoop (HDFS + YARN), Spark, Hive on the Oracle server (ARM-compatible versions)
@@ -53,11 +53,11 @@
 - [x] Figures and tables for the article
 
 ### O6. Article (infrastructure side)
-- [ ] IEEE LaTeX template setup in `article/`
-- [ ] Introduction
-- [ ] Methodology and Proposed Architecture (system and storage/processing part)
-- [ ] Implementation and Experimental Setup
-- [ ] Benchmark results and scalability discussion
+- [x] IEEE LaTeX template setup in `article/`
+- [x] Introduction
+- [x] Methodology and Proposed Architecture (system and storage/processing part)
+- [x] Implementation and Experimental Setup
+- [x] Benchmark results and scalability discussion
 
 ---
 
@@ -113,7 +113,7 @@
 | ID | Task | Status |
 |---|---|---|
 | S1 | Architecture diagram (final version) | todo |
-| S2 | README with install and run instructions | todo |
+| S2 | README with install and run instructions | in progress |
 | S3 | Abstract, Keywords, Conclusion and Future Work | todo |
 | S4 | Final proofreading, references check, page limit (10 pages) | todo |
 | S5 | Slides and demo rehearsal | todo |

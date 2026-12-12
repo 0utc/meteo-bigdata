@@ -333,3 +333,15 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 
 **Next / handoff:**
 - Bilal: mention the 34 distinct series in the ML sections (pooled and per-city results include duplicates); check the shared copy path.
+
+
+### 2026-12-12 | Oussama | O6, S2
+**Done:**
+- O6 sections complete; the six paper references checked against online sources.
+- README.md written (dashboard instructions pending).
+
+**Problems and fixes:**
+- run_bench.sh updated for the new table and deleted alhoceima.csv (not re-run).
+
+**Next / handoff:**
+- Bilal: send dashboard run instructions for the README.

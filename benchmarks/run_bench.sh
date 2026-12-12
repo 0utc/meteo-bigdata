@@ -14,12 +14,12 @@ CSV=results_$(date +%Y%m%d_%H%M).csv
 OUT=/meteo/output/bench
 JAR=$(ls /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-*.jar)
 mkdir -p logs
-hdfs dfs -cat /meteo/clean/weather/alhoceima.csv | sed -n 1p > header.csv
+hdfs dfs -cat /meteo/bench/replicated_${SIZES%% *}mb/* | sed -n 1p > header.csv
 
 # external tables (not timed)
 for s in $SIZES; do
   hive -e "CREATE EXTERNAL TABLE IF NOT EXISTS meteo.bench_${s}mb
-           LIKE meteo.weather_hourly LOCATION '/meteo/bench/replicated_${s}mb';
+           (city STRING, obs_time STRING, temperature DOUBLE, humidity DOUBLE, surface_pressure DOUBLE, wind_speed DOUBLE, precipitation DOUBLE, cloud_cover DOUBLE, wind_direction DOUBLE, shortwave_radiation DOUBLE, dew_point DOUBLE, wind_gusts DOUBLE) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LOCATION '/meteo/bench/replicated_${s}mb';
            ALTER TABLE meteo.bench_${s}mb SET TBLPROPERTIES ('skip.header.line.count'='1');" \
     > logs/create_${s}.log 2>&1 || { echo "table creation failed"; exit 1; }
 done
