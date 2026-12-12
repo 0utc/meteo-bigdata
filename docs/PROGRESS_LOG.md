@@ -304,3 +304,12 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 
 **Next / handoff:**
 - Oussama: O6 article.
+
+
+### 2026-12-12 | Oussama | Decisions (S)
+**Found / decisions:**
+- Article in English. Dashboard in Streamlit. Kafka layer (B5) not included, mentioned as future work.
+- Benchmarks report both Spark local and YARN.
+
+**Next / handoff:**
+- Bilal: write the ML sections in English; B5 is dropped.

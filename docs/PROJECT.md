@@ -140,8 +140,8 @@ meteo-bigdata/
 
 ## 10. Open questions (update when decided)
 
-- [ ] Dashboard: Streamlit or Zeppelin? (course uses Zeppelin; Bilal knows Streamlit)
-- [ ] Final list of cities and year range
-- [ ] Spark on YARN or local mode for the final benchmarks
-- [ ] Whether the optional Kafka layer is included
-- [ ] Article language (French or English)
+- [x] Dashboard: Streamlit
+- [x] Cities and years: 37 Moroccan cities, 2001-2025 (NASA POWER)
+- [x] Spark on YARN or local mode: both are benchmarked and reported
+- [x] Optional Kafka layer: not included (future work)
+- [x] Article language: English
