@@ -270,3 +270,22 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 **Next / handoff:**
 - Oussama: O5 (update benchmark scripts, MLlib timing), then O6.
 - Bilal: MR and Hive outputs for 37 cities are ready for the dashboard.
+
+
+### 2026-12-12 | Oussama | O5
+**Done:**
+- Benchmarked the daily aggregation on the REAL 37-city data (574 MB), 3 runs per engine, all ok, 337,847 output rows.
+- Re-measured MLlib training time, 3 runs per model, server idle.
+
+**Found / decisions:**
+- Mean (std) seconds: Spark local[2] 30.4 (0.5), local[1] 38.3 (1.0), Hive 59.3 (0.6), Spark YARN 63.1 (1.6), MR 193.0 (1.0). local[1] -> local[2] speedup 1.26.
+- MLlib fit time, mean (std) seconds: LR 21.6 (2.6), RF 10% 56.2 (11.9), GBT 10% 51.3 (1.3), RF full 313.2 (5.1), GBT full 458.6 (3.7). Data cached before timing.
+- MR map splits: {'real': '37', '500MB': '4', '1024MB': '8'}. Real data = 37 files, replicated sets = one file each.
+- Earlier size benchmarks are kept: they use REPLICATED Al Hoceima (PFE) data.
+
+**Commands / paths / versions worth remembering:**
+- benchmarks/run_real.sh, benchmarks/mllib_timing.py ; results in benchmarks/real_*.csv and mllib_times.csv
+
+**Next / handoff:**
+- Oussama: O6 article (infrastructure side).
+- Bilal: use these MLlib times in the article instead of the indicative ones.

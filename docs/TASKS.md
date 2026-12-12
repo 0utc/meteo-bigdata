@@ -14,7 +14,7 @@
 | O2 | Data in HDFS | done |
 | O3 | MapReduce jobs | done |
 | O4 | Hive analysis | done |
-| O5 | Benchmarks | in progress |
+| O5 | Benchmarks | done |
 | O6 | Article: infrastructure parts | todo |
 
 ### O1. Server setup
@@ -48,7 +48,7 @@
 - [x] Generate replicated datasets (about 100 MB, 500 MB, 1 GB), labelled as replicated
 - [x] Same aggregation task in MapReduce vs Hive vs Spark on each size
 - [x] Spark with 1 core vs 2 cores (`local[1]`, `local[2]`, or executors)
-- [ ] MLlib training time per model
+- [x] MLlib training time per model
 - [x] Each measurement repeated at least 3 times; results as CSV in `benchmarks/`
 - [x] Figures and tables for the article
 
