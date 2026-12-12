@@ -54,10 +54,10 @@
 ### Data
 | Item | Value |
 |---|---|
-| Real dataset (multi-city) | not collected yet |
+| Real dataset (multi-city) | NASA POWER hourly, 37 Moroccan cities, 2001-2025, 8,108,328 rows (see log 2026-12-12) |
 | PFE dataset | Al Hoceima, 2015-01-01 to 2025-12-31, 96,432 hourly rows |
 | Location on disk | /srv/meteo-data/alhoceima_pfe.csv, /srv/meteo-data/clean/alhoceima.csv |
-| Location in HDFS | /meteo/raw/alhoceima_pfe.csv, /meteo/clean/weather/alhoceima.csv (with `city` column) |
+| Location in HDFS | /meteo/clean/weather (37 city files, NASA POWER); /meteo/raw/alhoceima_pfe.csv kept |
 | Replicated datasets (100 MB / 500 MB / 1 GB) | generated: /meteo/bench/replicated_{100,500,1024}mb (HDFS), labelled replicated |
 | MapReduce outputs (PFE data) | /meteo/output/mr/{day,month,year} (HDFS) |
 | Hive results (PFE data) | /meteo/output/hive/ (HDFS), hive/results/*.tsv (repo) |
@@ -73,8 +73,8 @@
 See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per-city comparison waiting for data), O5 in progress (MLlib timing waiting for B3). No B task logged yet.
 
 ### Open issues / blockers
-- Waiting for Bilal's multi-city dataset (B1).
-- Bilal to confirm the date range (PFE docs said 2014-2024, file is 2015-2025).
+- O3 MapReduce must be re-run on the new 37-city data (the old output is single-city and obsolete).
+- Time standard of the NASA timestamps (UTC or local solar time) not verified.
 - Hadoop services must be started by hand after a reboot.
 
 ---
@@ -210,3 +210,41 @@ See `TASKS.md`. O1 done, O2 in progress, O3 done (PFE data), O4 in progress (per
 **Next / handoff:**
 - Oussama: O6 article (infrastructure side).
 - Bilal: MLlib training time per model (B3) goes into O5 once available, measured on an idle server.
+
+
+
+### 2026-12-12 | Bilal | B1, B2, B3 (work done 2026-12-09 to 2026-12-12)
+**Done:**
+- B1: hourly NASA POWER data for 37 Moroccan cities, 2001-2025 (`ingestion/collect_nasa_hourly.py`), cleaned with `ingestion/clean_nasa.py`, loaded in HDFS `/meteo/clean/weather` (37 files, 574 MB).
+- B2: `spark_ml/b2_features.py` writes Parquet to `/meteo/clean/features/{train,test,names}`.
+- B3: `spark_ml/b3_models.py` and `spark_ml/b3b_full.py` train Linear Regression, Random Forest and GBT (Spark MLlib), metrics in HDFS.
+- B4 (dashboard) and B6 (article ML parts) are in progress and not pushed yet.
+
+**Found / decisions:**
+- Open-Meteo stopped the download (daily request limit, HTTP 429) at 25 cities, so the final dataset comes from NASA POWER (hourly, 2001-2025). The Open-Meteo files are not used.
+- Data: 37 cities, 219,144 hourly rows per city (every hour of 2001-2025 is present, a missing value is an empty field), 8,108,328 rows in total. Tan-Tan was excluded (download incomplete, 4 years only). Duplicates removed.
+- Columns (11, same names and order as the PFE file, `city` added last; `wind_gusts_10m` does not exist in NASA POWER and is not included): time, temperature_2m, relative_humidity_2m, surface_pressure, wind_speed_10m, precipitation, cloud_cover, wind_direction_10m, shortwave_radiation, dew_point_2m, city.
+- NASA to Open-Meteo names: T2M, RH2M, PS, WS10M, PRECTOTCORR, CLOUD_AMT, WD10M, ALLSKY_SFC_SW_DWN, T2MDEW. Unit conversions: surface pressure kPa to hPa (x10), wind speed m/s to km/h (x3.6). The other units are used as given by NASA.
+- NASA POWER is a satellite/reanalysis-based product, not station data. Open question: the time standard of the timestamps (UTC or local solar time) was not set in the download script and has not been verified.
+- Features (26): current weather values, temperature lags (1, 2, 3, 6, 12, 24, 48, 168 h), rolling mean/std, 3 h changes of pressure and humidity, cyclic hour/day-of-year, all computed per city with Window functions. `dew_point_2m` is not used as a feature. Target: temperature at H+1.
+- Chronological split: train 2001-2020, test 2021-2025 (1,621,451 test rows). No shuffle.
+- Test results, 2021-2025 (MAE, RMSE in degrees C): Persistence (T(H+1)=T(H)): R2 0.9699, MAE 0.893, RMSE 1.309. Linear Regression (100% of train): R2 0.9958, MAE 0.324, RMSE 0.490. Random Forest (10% of train): R2 0.9896, MAE 0.535, RMSE 0.768. GBT (10%): R2 0.9904, MAE 0.555, RMSE 0.739. RF_full (100%): R2 0.9892, MAE 0.547, RMSE 0.785. GBT_full (100%): R2 0.9880, MAE 0.635, RMSE 0.826.
+- Linear Regression is the best model. Training the trees on the full train set did not improve them. The comparison is not fully controlled: RF/GBT on 10% used 30 trees/iterations, the full-data runs used 20. No hyperparameter search.
+- PFE baseline (Al Hoceima, scikit-learn Linear Regression, from the notebook): R2 0.9699, MAE 0.700, MSE 0.931. Indicative only (different source, period, city and features).
+- Training times (s): LR 31, RF 47, GBT 53 (10% sample), RF_full 249, GBT_full 478. Measured on the shared server, NOT official benchmarks.
+
+**Commands / paths / versions worth remembering:**
+- HDFS: `/meteo/clean/weather` (data), `/meteo/clean/features/{train,test,names}`, `/meteo/models/{LinearRegression,RandomForest,GBT,RF_full,GBT_full}`, `/meteo/output/ml/{metrics,metrics_full,predictions,by_city,importances}`.
+- Run: `spark-submit --master local[2] --driver-memory 3g <script>.py` (about 4 min for RF_full, 8 min for GBT_full).
+- Local copy of the cleaned files: `~/clean/` (user bilal)
+- Shared copy: `/srv/meteo-data/clean_nasa/` (37 files)
+
+**Problems and fixes:**
+- Open-Meteo HTTP 429: replaced by NASA POWER.
+- The old PFE file `alhoceima.csv` was deleted from `/meteo/clean/weather` (different schema and period, and it would duplicate the city). Any MapReduce output computed before this change was made on that single-city file and is obsolete.
+
+**Next / handoff:**
+- Oussama, O3: re-run `bash run_mr.sh` (day, month, year) on `/meteo/clean/weather` (now 37 cities, 2001-2025). The dashboard reads `/meteo/output/mr/year` (getmerge) and still shows only Al Hoceima 2015-2025 from the old run.
+- Oussama, O4: Hive external table with 11 columns: time STRING, temperature_2m, relative_humidity_2m, surface_pressure, wind_speed_10m, precipitation, cloud_cover, wind_direction_10m, shortwave_radiation, dew_point_2m (all DOUBLE), city STRING. Comma-separated, each file has a header line (`skip.header.line.count`=1), an empty field is a missing value.
+- Oussama, O5: generate the replicated datasets from the new data (574 MB for the real data; label them as replicated). The training times above are indicative; please re-measure when the server is idle (3 repetitions).
+- Bilal: dashboard (B4, waiting for the MapReduce output), `b3c_predictions.py` (predictions of all models, not run yet), article ML sections (B6).

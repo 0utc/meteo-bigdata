@@ -65,32 +65,32 @@
 
 | ID | Task | Status |
 |---|---|---|
-| B1 | Data collection and cleaning | todo |
-| B2 | PySpark feature engineering | todo |
-| B3 | Spark MLlib models | todo |
-| B4 | Dashboard | todo |
+| B1 | Data collection and cleaning | done |
+| B2 | PySpark feature engineering | done |
+| B3 | Spark MLlib models | done |
+| B4 | Dashboard | in progress | 
 | B5 | Optional: live Kafka layer | todo |
-| B6 | Article: ML parts | todo |
+| B6 | Article: ML parts | in progress |
 
 ### B1. Data collection and cleaning
-- [ ] Open-Meteo download script for several Moroccan cities (Al Hoceima, Fes, Nador, Casablanca, ...) over a long range (target 2000-2025)
-- [ ] Cleaning (missing values, duplicates, types), same 9 variables as the PFE
-- [ ] Final CSV in `/srv/meteo-data/` on the server; script in `ingestion/`
-- [ ] Short data description (rows, columns, ranges) in `PROGRESS_LOG.md`
+- [x] Download script for 37 Moroccan cities, hourly 2001-2025 (NASA POWER, because the Open-Meteo daily limit blocked the download)
+- [x] Cleaning (duplicates, missing years, units), Open-Meteo column names and order (9 weather variables)
+- [x] Final CSV in HDFS `/meteo/clean/weather` and `/srv/meteo-data/clean_nasa/`; scripts in `ingestion/`
+- [x] Short data description (rows, columns, ranges) in `PROGRESS_LOG.md`
 
 ### B2. PySpark feature engineering
-- [ ] Port preprocessing to PySpark DataFrame API (Year/Month/Day/Hour)
-- [ ] Lag features (`24, 48, 120, 240, 360, 480, 720` hours), per city
-- [ ] Target = temperature at H+1
-- [ ] Scaling and **chronological** 80/20 split (no shuffle)
-- [ ] Save the prepared dataset to HDFS (Parquet or CSV)
+- [x] Preprocessing in PySpark DataFrame API (calendar features: hour, day of year, cyclic encodings)
+- [x] Lag features (1, 2, 3, 6, 12, 24, 48, 168 hours) and rolling means, per city (Window functions)
+- [x] Target = temperature at H+1
+- [x] **Chronological** split by date: 2001-2020 train, 2021-2025 test (scaling is inside the Linear Regression pipeline, B3)
+- [x] Save the prepared dataset to HDFS (Parquet, `/meteo/clean/features`)
 
 ### B3. Spark MLlib models
-- [ ] Linear Regression, Random Forest, GBT (MLlib)
-- [ ] Evaluation: R², MAE, RMSE on the test set
-- [ ] Comparison with the PFE baseline (scikit-learn/XGBoost) in one table
-- [ ] Save the best model to HDFS (`/meteo/models`)
-- [ ] Training time per model (shared with O5)
+- [x] Linear Regression, Random Forest, GBT (MLlib)
+- [x] Evaluation: R², MAE, RMSE on the test set
+- [x] Comparison with the PFE Linear Regression baseline: numbers in PROGRESS_LOG (the table goes in the article)
+- [x] Save the best model to HDFS (`/meteo/models`)
+- [x] Training time per model (indicative, shared server; O5 to re-measure)
 
 ### B4. Dashboard
 - [ ] Climate trends (from the MapReduce/Hive outputs)
