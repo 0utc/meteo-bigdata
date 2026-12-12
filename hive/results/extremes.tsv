@@ -1,21 +1,741 @@
 city	kind	rank	date	value
-Al Hoceima	hottest_day_tmax	1	2022-07-26	38.0
-Al Hoceima	hottest_day_tmax	2	2020-08-02	37.8
-Al Hoceima	hottest_day_tmax	3	2023-07-12	36.9
-Al Hoceima	hottest_day_tmax	4	2021-08-16	36.6
-Al Hoceima	hottest_day_tmax	5	2023-07-19	36.5
-Al Hoceima	hottest_day_tmax	6	2024-07-20	36.5
-Al Hoceima	hottest_day_tmax	7	2020-08-01	35.8
-Al Hoceima	hottest_day_tmax	8	2023-08-11	35.8
-Al Hoceima	hottest_day_tmax	9	2023-08-19	35.6
-Al Hoceima	hottest_day_tmax	10	2025-07-28	35.3
-Al Hoceima	wettest_day_mm	1	2020-03-24	62.9
-Al Hoceima	wettest_day_mm	2	2019-09-08	42.2
-Al Hoceima	wettest_day_mm	3	2022-04-04	42.0
-Al Hoceima	wettest_day_mm	4	2019-12-03	39.3
-Al Hoceima	wettest_day_mm	5	2015-03-19	34.7
-Al Hoceima	wettest_day_mm	6	2017-11-30	32.5
-Al Hoceima	wettest_day_mm	7	2021-03-20	29.7
-Al Hoceima	wettest_day_mm	8	2017-08-29	28.3
-Al Hoceima	wettest_day_mm	9	2022-03-24	27.7
-Al Hoceima	wettest_day_mm	10	2015-02-18	27.4
+Agadir	hottest_day_tmax	1	2023-08-11	47.19
+Agadir	hottest_day_tmax	2	2012-07-17	46.13
+Agadir	hottest_day_tmax	3	2020-07-07	46.04
+Agadir	hottest_day_tmax	4	2022-07-09	45.98
+Agadir	hottest_day_tmax	5	2021-08-14	45.95
+Agadir	hottest_day_tmax	6	2010-07-18	45.54
+Agadir	hottest_day_tmax	7	2009-07-24	45.49
+Agadir	hottest_day_tmax	8	2009-07-29	45.46
+Agadir	hottest_day_tmax	9	2009-07-28	45.43
+Agadir	hottest_day_tmax	10	2022-07-10	45.37
+Agadir	wettest_day_mm	1	2014-11-28	161.3
+Agadir	wettest_day_mm	2	2013-03-04	75.1
+Agadir	wettest_day_mm	3	2020-11-26	66.3
+Agadir	wettest_day_mm	4	2008-11-01	62.3
+Agadir	wettest_day_mm	5	2017-02-11	57.4
+Agadir	wettest_day_mm	6	2012-10-31	52.1
+Agadir	wettest_day_mm	7	2024-02-09	46.2
+Agadir	wettest_day_mm	8	2011-05-01	45.7
+Agadir	wettest_day_mm	9	2007-11-21	43.8
+Agadir	wettest_day_mm	10	2012-10-30	40.1
+Al Hoceima	hottest_day_tmax	1	2025-08-18	34.8
+Al Hoceima	hottest_day_tmax	2	2022-08-13	33.69
+Al Hoceima	hottest_day_tmax	3	2025-08-17	33.36
+Al Hoceima	hottest_day_tmax	4	2022-09-12	32.99
+Al Hoceima	hottest_day_tmax	5	2012-08-02	31.85
+Al Hoceima	hottest_day_tmax	6	2010-08-27	31.55
+Al Hoceima	hottest_day_tmax	7	2012-08-11	31.5
+Al Hoceima	hottest_day_tmax	8	2020-08-01	30.82
+Al Hoceima	hottest_day_tmax	9	2012-08-10	30.43
+Al Hoceima	hottest_day_tmax	10	2016-09-06	30.27
+Al Hoceima	wettest_day_mm	1	2012-10-30	48.5
+Al Hoceima	wettest_day_mm	2	2008-10-26	47.0
+Al Hoceima	wettest_day_mm	3	2024-02-09	45.4
+Al Hoceima	wettest_day_mm	4	2018-10-31	43.6
+Al Hoceima	wettest_day_mm	5	2012-01-16	43.1
+Al Hoceima	wettest_day_mm	6	2012-09-28	40.6
+Al Hoceima	wettest_day_mm	7	2020-04-12	39.1
+Al Hoceima	wettest_day_mm	8	2005-03-01	37.8
+Al Hoceima	wettest_day_mm	9	2021-03-20	37.0
+Al Hoceima	wettest_day_mm	10	2022-12-14	36.4
+Azrou	hottest_day_tmax	1	2023-08-06	41.58
+Azrou	hottest_day_tmax	2	2023-08-05	41.31
+Azrou	hottest_day_tmax	3	2023-08-10	40.88
+Azrou	hottest_day_tmax	4	2024-07-11	40.47
+Azrou	hottest_day_tmax	5	2024-07-30	40.39
+Azrou	hottest_day_tmax	6	2024-07-10	40.37
+Azrou	hottest_day_tmax	7	2023-08-09	40.07
+Azrou	hottest_day_tmax	8	2001-07-31	40.05
+Azrou	hottest_day_tmax	9	2021-08-14	40.03
+Azrou	hottest_day_tmax	10	2021-08-15	40.02
+Azrou	wettest_day_mm	1	2020-03-13	79.2
+Azrou	wettest_day_mm	2	2010-11-30	76.8
+Azrou	wettest_day_mm	3	2016-02-27	76.0
+Azrou	wettest_day_mm	4	2003-11-16	67.9
+Azrou	wettest_day_mm	5	2011-11-04	59.3
+Azrou	wettest_day_mm	6	2009-12-24	58.1
+Azrou	wettest_day_mm	7	2007-04-20	56.6
+Azrou	wettest_day_mm	8	2018-03-07	56.4
+Azrou	wettest_day_mm	9	2018-10-28	56.0
+Azrou	wettest_day_mm	10	2008-01-03	52.0
+Beni Mellal	hottest_day_tmax	1	2023-08-06	45.47
+Beni Mellal	hottest_day_tmax	2	2023-08-05	45.14
+Beni Mellal	hottest_day_tmax	3	2024-07-23	44.73
+Beni Mellal	hottest_day_tmax	4	2024-07-24	44.51
+Beni Mellal	hottest_day_tmax	5	2023-08-07	44.49
+Beni Mellal	hottest_day_tmax	6	2023-07-11	44.4
+Beni Mellal	hottest_day_tmax	7	2024-07-11	44.2
+Beni Mellal	hottest_day_tmax	8	2023-07-10	44.17
+Beni Mellal	hottest_day_tmax	9	2005-07-15	44.14
+Beni Mellal	hottest_day_tmax	10	2023-08-10	43.98
+Beni Mellal	wettest_day_mm	1	2002-11-15	66.1
+Beni Mellal	wettest_day_mm	2	2014-11-28	64.5
+Beni Mellal	wettest_day_mm	3	2022-04-04	62.8
+Beni Mellal	wettest_day_mm	4	2010-01-07	55.3
+Beni Mellal	wettest_day_mm	5	2021-09-20	54.7
+Beni Mellal	wettest_day_mm	6	2008-11-01	53.1
+Beni Mellal	wettest_day_mm	7	2007-11-21	51.1
+Beni Mellal	wettest_day_mm	8	2009-12-24	49.5
+Beni Mellal	wettest_day_mm	9	2011-11-20	49.0
+Beni Mellal	wettest_day_mm	10	2025-12-16	48.9
+Berkane	hottest_day_tmax	1	2012-08-02	41.76
+Berkane	hottest_day_tmax	2	2012-08-17	41.71
+Berkane	hottest_day_tmax	3	2023-07-10	41.64
+Berkane	hottest_day_tmax	4	2023-07-18	41.56
+Berkane	hottest_day_tmax	5	2023-07-11	41.55
+Berkane	hottest_day_tmax	6	2021-08-13	41.43
+Berkane	hottest_day_tmax	7	2023-08-26	41.42
+Berkane	hottest_day_tmax	8	2023-07-12	41.05
+Berkane	hottest_day_tmax	9	2004-08-24	40.96
+Berkane	hottest_day_tmax	10	2021-08-16	40.79
+Berkane	wettest_day_mm	1	2001-11-10	94.9
+Berkane	wettest_day_mm	2	2005-01-03	86.5
+Berkane	wettest_day_mm	3	2019-10-21	58.1
+Berkane	wettest_day_mm	4	2018-10-31	50.9
+Berkane	wettest_day_mm	5	2017-11-30	47.4
+Berkane	wettest_day_mm	6	2008-10-26	44.0
+Berkane	wettest_day_mm	7	2022-12-14	43.9
+Berkane	wettest_day_mm	8	2016-12-18	43.3
+Berkane	wettest_day_mm	9	2017-02-19	41.5
+Berkane	wettest_day_mm	10	2020-04-12	41.5
+Berrechid	hottest_day_tmax	1	2009-07-20	44.44
+Berrechid	hottest_day_tmax	2	2010-08-26	43.5
+Berrechid	hottest_day_tmax	3	2003-08-01	42.7
+Berrechid	hottest_day_tmax	4	2012-08-10	42.5
+Berrechid	hottest_day_tmax	5	2023-06-26	42.01
+Berrechid	hottest_day_tmax	6	2016-07-19	41.5
+Berrechid	hottest_day_tmax	7	2003-06-12	41.01
+Berrechid	hottest_day_tmax	8	2010-08-09	40.67
+Berrechid	hottest_day_tmax	9	2010-08-25	40.57
+Berrechid	hottest_day_tmax	10	2012-06-26	40.32
+Berrechid	wettest_day_mm	1	2021-03-07	207.9
+Berrechid	wettest_day_mm	2	2020-09-27	102.3
+Berrechid	wettest_day_mm	3	2010-11-30	73.7
+Berrechid	wettest_day_mm	4	2020-09-09	66.7
+Berrechid	wettest_day_mm	5	2002-11-14	65.8
+Berrechid	wettest_day_mm	6	2020-09-12	64.8
+Berrechid	wettest_day_mm	7	2010-11-29	63.2
+Berrechid	wettest_day_mm	8	2021-03-08	55.3
+Berrechid	wettest_day_mm	9	2007-11-21	55.0
+Berrechid	wettest_day_mm	10	2025-07-27	54.6
+Casablanca	hottest_day_tmax	1	2009-07-20	44.44
+Casablanca	hottest_day_tmax	2	2010-08-26	43.5
+Casablanca	hottest_day_tmax	3	2003-08-01	42.7
+Casablanca	hottest_day_tmax	4	2012-08-10	42.5
+Casablanca	hottest_day_tmax	5	2023-06-26	42.01
+Casablanca	hottest_day_tmax	6	2016-07-19	41.5
+Casablanca	hottest_day_tmax	7	2003-06-12	41.01
+Casablanca	hottest_day_tmax	8	2010-08-09	40.67
+Casablanca	hottest_day_tmax	9	2010-08-25	40.57
+Casablanca	hottest_day_tmax	10	2012-06-26	40.32
+Casablanca	wettest_day_mm	1	2021-03-07	207.9
+Casablanca	wettest_day_mm	2	2020-09-27	102.3
+Casablanca	wettest_day_mm	3	2010-11-30	73.7
+Casablanca	wettest_day_mm	4	2020-09-09	66.7
+Casablanca	wettest_day_mm	5	2002-11-14	65.8
+Casablanca	wettest_day_mm	6	2020-09-12	64.8
+Casablanca	wettest_day_mm	7	2010-11-29	63.2
+Casablanca	wettest_day_mm	8	2021-03-08	55.3
+Casablanca	wettest_day_mm	9	2007-11-21	55.0
+Casablanca	wettest_day_mm	10	2025-07-27	54.6
+Chefchaouen	hottest_day_tmax	1	2023-08-10	44.3
+Chefchaouen	hottest_day_tmax	2	2021-08-15	43.85
+Chefchaouen	hottest_day_tmax	3	2023-08-08	43.56
+Chefchaouen	hottest_day_tmax	4	2005-08-07	43.42
+Chefchaouen	hottest_day_tmax	5	2023-08-09	43.37
+Chefchaouen	hottest_day_tmax	6	2024-07-31	43.27
+Chefchaouen	hottest_day_tmax	7	2023-07-10	43.21
+Chefchaouen	hottest_day_tmax	8	2023-07-11	43.05
+Chefchaouen	hottest_day_tmax	9	2023-07-17	42.96
+Chefchaouen	hottest_day_tmax	10	2021-08-14	42.92
+Chefchaouen	wettest_day_mm	1	2002-11-14	112.6
+Chefchaouen	wettest_day_mm	2	2010-11-30	94.2
+Chefchaouen	wettest_day_mm	3	2012-10-30	93.8
+Chefchaouen	wettest_day_mm	4	2016-10-12	90.8
+Chefchaouen	wettest_day_mm	5	2010-11-29	86.5
+Chefchaouen	wettest_day_mm	6	2005-03-01	84.6
+Chefchaouen	wettest_day_mm	7	2024-03-30	82.5
+Chefchaouen	wettest_day_mm	8	2024-03-31	74.9
+Chefchaouen	wettest_day_mm	9	2007-11-21	74.7
+Chefchaouen	wettest_day_mm	10	2018-10-31	74.1
+Dakhla	hottest_day_tmax	1	2005-09-04	34.28
+Dakhla	hottest_day_tmax	2	2025-08-09	34.22
+Dakhla	hottest_day_tmax	3	2017-10-13	34.07
+Dakhla	hottest_day_tmax	4	2015-05-12	33.67
+Dakhla	hottest_day_tmax	5	2024-04-14	32.96
+Dakhla	hottest_day_tmax	6	2023-10-04	32.61
+Dakhla	hottest_day_tmax	7	2012-05-14	32.53
+Dakhla	hottest_day_tmax	8	2015-10-03	32.46
+Dakhla	hottest_day_tmax	9	2017-04-15	32.12
+Dakhla	hottest_day_tmax	10	2018-09-24	32.02
+Dakhla	wettest_day_mm	1	2021-03-25	566.5
+Dakhla	wettest_day_mm	2	2021-03-24	295.2
+Dakhla	wettest_day_mm	3	2021-03-26	248.5
+Dakhla	wettest_day_mm	4	2021-03-23	199.6
+Dakhla	wettest_day_mm	5	2018-10-22	129.9
+Dakhla	wettest_day_mm	6	2010-10-18	38.1
+Dakhla	wettest_day_mm	7	2003-10-21	24.7
+Dakhla	wettest_day_mm	8	2010-08-18	17.9
+Dakhla	wettest_day_mm	9	2015-03-10	17.0
+Dakhla	wettest_day_mm	10	2014-11-21	16.9
+El Jadida	hottest_day_tmax	1	2009-07-20	41.56
+El Jadida	hottest_day_tmax	2	2004-07-23	38.04
+El Jadida	hottest_day_tmax	3	2011-07-01	37.89
+El Jadida	hottest_day_tmax	4	2010-08-08	37.58
+El Jadida	hottest_day_tmax	5	2003-06-12	37.45
+El Jadida	hottest_day_tmax	6	2005-09-03	37.38
+El Jadida	hottest_day_tmax	7	2025-08-11	37.28
+El Jadida	hottest_day_tmax	8	2017-05-20	37.04
+El Jadida	hottest_day_tmax	9	2015-05-12	36.86
+El Jadida	hottest_day_tmax	10	2011-06-25	36.79
+El Jadida	wettest_day_mm	1	2021-03-07	161.1
+El Jadida	wettest_day_mm	2	2021-03-09	91.1
+El Jadida	wettest_day_mm	3	2020-09-12	87.6
+El Jadida	wettest_day_mm	4	2020-09-11	74.2
+El Jadida	wettest_day_mm	5	2010-11-30	65.3
+El Jadida	wettest_day_mm	6	2020-09-09	58.6
+El Jadida	wettest_day_mm	7	2021-05-25	57.0
+El Jadida	wettest_day_mm	8	2002-11-14	55.7
+El Jadida	wettest_day_mm	9	2014-11-28	54.6
+El Jadida	wettest_day_mm	10	2010-11-29	52.2
+Errachidia	hottest_day_tmax	1	2024-07-12	42.47
+Errachidia	hottest_day_tmax	2	2024-07-13	41.69
+Errachidia	hottest_day_tmax	3	2024-07-14	41.62
+Errachidia	hottest_day_tmax	4	2024-07-23	41.6
+Errachidia	hottest_day_tmax	5	2023-08-06	41.55
+Errachidia	hottest_day_tmax	6	2024-08-07	41.42
+Errachidia	hottest_day_tmax	7	2023-07-06	41.35
+Errachidia	hottest_day_tmax	8	2023-08-02	41.34
+Errachidia	hottest_day_tmax	9	2024-08-06	41.34
+Errachidia	hottest_day_tmax	10	2023-08-01	41.29
+Errachidia	wettest_day_mm	1	2021-09-20	549.7
+Errachidia	wettest_day_mm	2	2022-04-04	520.7
+Errachidia	wettest_day_mm	3	2020-04-24	101.8
+Errachidia	wettest_day_mm	4	2024-09-07	64.3
+Errachidia	wettest_day_mm	5	2025-12-13	42.2
+Errachidia	wettest_day_mm	6	2022-04-05	41.5
+Errachidia	wettest_day_mm	7	2015-02-18	41.2
+Errachidia	wettest_day_mm	8	2015-09-28	40.9
+Errachidia	wettest_day_mm	9	2019-03-31	40.4
+Errachidia	wettest_day_mm	10	2005-12-21	38.8
+Essaouira	hottest_day_tmax	1	2025-08-11	34.64
+Essaouira	hottest_day_tmax	2	2011-07-01	34.5
+Essaouira	hottest_day_tmax	3	2013-08-11	34.35
+Essaouira	hottest_day_tmax	4	2013-08-12	33.43
+Essaouira	hottest_day_tmax	5	2025-08-10	33.4
+Essaouira	hottest_day_tmax	6	2010-08-11	32.33
+Essaouira	hottest_day_tmax	7	2020-08-26	32.24
+Essaouira	hottest_day_tmax	8	2013-08-10	32.19
+Essaouira	hottest_day_tmax	9	2009-07-20	32.08
+Essaouira	hottest_day_tmax	10	2004-07-23	31.99
+Essaouira	wettest_day_mm	1	2014-11-28	72.8
+Essaouira	wettest_day_mm	2	2024-02-09	50.0
+Essaouira	wettest_day_mm	3	2013-03-04	38.1
+Essaouira	wettest_day_mm	4	2020-11-25	37.8
+Essaouira	wettest_day_mm	5	2016-05-08	35.9
+Essaouira	wettest_day_mm	6	2009-02-05	32.9
+Essaouira	wettest_day_mm	7	2001-12-17	28.9
+Essaouira	wettest_day_mm	8	2008-11-01	27.4
+Essaouira	wettest_day_mm	9	2007-11-21	26.8
+Essaouira	wettest_day_mm	10	2009-12-23	26.4
+Fes	hottest_day_tmax	1	2023-08-06	47.01
+Fes	hottest_day_tmax	2	2021-08-14	46.93
+Fes	hottest_day_tmax	3	2021-08-15	46.71
+Fes	hottest_day_tmax	4	2021-08-13	46.59
+Fes	hottest_day_tmax	5	2023-07-10	46.59
+Fes	hottest_day_tmax	6	2023-08-08	46.59
+Fes	hottest_day_tmax	7	2021-07-09	46.4
+Fes	hottest_day_tmax	8	2023-08-09	46.06
+Fes	hottest_day_tmax	9	2023-07-11	46.05
+Fes	hottest_day_tmax	10	2023-07-17	46.01
+Fes	wettest_day_mm	1	2010-11-30	116.0
+Fes	wettest_day_mm	2	2020-03-13	79.4
+Fes	wettest_day_mm	3	2003-11-16	78.9
+Fes	wettest_day_mm	4	2016-02-27	75.7
+Fes	wettest_day_mm	5	2008-01-03	74.0
+Fes	wettest_day_mm	6	2011-11-04	72.5
+Fes	wettest_day_mm	7	2007-04-20	66.0
+Fes	wettest_day_mm	8	2011-11-05	65.8
+Fes	wettest_day_mm	9	2008-12-14	62.1
+Fes	wettest_day_mm	10	2013-11-23	57.0
+Guelmim	hottest_day_tmax	1	2012-07-17	46.79
+Guelmim	hottest_day_tmax	2	2023-08-11	46.29
+Guelmim	hottest_day_tmax	3	2009-07-20	46.14
+Guelmim	hottest_day_tmax	4	2012-08-03	46.14
+Guelmim	hottest_day_tmax	5	2021-08-16	45.94
+Guelmim	hottest_day_tmax	6	2017-08-06	45.92
+Guelmim	hottest_day_tmax	7	2017-08-07	45.89
+Guelmim	hottest_day_tmax	8	2022-07-09	45.87
+Guelmim	hottest_day_tmax	9	2009-07-29	45.85
+Guelmim	hottest_day_tmax	10	2012-08-02	45.73
+Guelmim	wettest_day_mm	1	2022-12-17	172.4
+Guelmim	wettest_day_mm	2	2014-11-28	76.2
+Guelmim	wettest_day_mm	3	2023-06-29	75.2
+Guelmim	wettest_day_mm	4	2014-11-29	50.1
+Guelmim	wettest_day_mm	5	2010-11-30	44.0
+Guelmim	wettest_day_mm	6	2013-03-04	42.3
+Guelmim	wettest_day_mm	7	2023-02-14	41.2
+Guelmim	wettest_day_mm	8	2020-11-26	41.1
+Guelmim	wettest_day_mm	9	2022-11-22	40.3
+Guelmim	wettest_day_mm	10	2002-11-15	37.3
+Ifrane	hottest_day_tmax	1	2023-08-06	41.58
+Ifrane	hottest_day_tmax	2	2023-08-05	41.31
+Ifrane	hottest_day_tmax	3	2023-08-10	40.88
+Ifrane	hottest_day_tmax	4	2024-07-11	40.47
+Ifrane	hottest_day_tmax	5	2024-07-30	40.39
+Ifrane	hottest_day_tmax	6	2024-07-10	40.37
+Ifrane	hottest_day_tmax	7	2023-08-09	40.07
+Ifrane	hottest_day_tmax	8	2001-07-31	40.05
+Ifrane	hottest_day_tmax	9	2021-08-14	40.03
+Ifrane	hottest_day_tmax	10	2021-08-15	40.02
+Ifrane	wettest_day_mm	1	2020-03-13	79.2
+Ifrane	wettest_day_mm	2	2010-11-30	76.8
+Ifrane	wettest_day_mm	3	2016-02-27	76.0
+Ifrane	wettest_day_mm	4	2003-11-16	67.9
+Ifrane	wettest_day_mm	5	2011-11-04	59.3
+Ifrane	wettest_day_mm	6	2009-12-24	58.1
+Ifrane	wettest_day_mm	7	2007-04-20	56.6
+Ifrane	wettest_day_mm	8	2018-03-07	56.4
+Ifrane	wettest_day_mm	9	2018-10-28	56.0
+Ifrane	wettest_day_mm	10	2008-01-03	52.0
+Kenitra	hottest_day_tmax	1	2006-07-11	35.21
+Kenitra	hottest_day_tmax	2	2003-08-01	34.97
+Kenitra	hottest_day_tmax	3	2004-06-29	34.17
+Kenitra	hottest_day_tmax	4	2012-06-26	33.35
+Kenitra	hottest_day_tmax	5	2015-05-13	33.26
+Kenitra	hottest_day_tmax	6	2016-07-19	33.24
+Kenitra	hottest_day_tmax	7	2018-08-02	32.96
+Kenitra	hottest_day_tmax	8	2025-06-29	32.64
+Kenitra	hottest_day_tmax	9	2025-05-29	32.32
+Kenitra	hottest_day_tmax	10	2020-05-03	32.26
+Kenitra	wettest_day_mm	1	2020-09-25	93.8
+Kenitra	wettest_day_mm	2	2025-07-28	93.1
+Kenitra	wettest_day_mm	3	2002-11-14	73.8
+Kenitra	wettest_day_mm	4	2007-11-21	72.3
+Kenitra	wettest_day_mm	5	2010-11-29	66.7
+Kenitra	wettest_day_mm	6	2012-10-30	66.5
+Kenitra	wettest_day_mm	7	2008-10-31	59.6
+Kenitra	wettest_day_mm	8	2025-07-27	55.8
+Kenitra	wettest_day_mm	9	2009-12-21	54.4
+Kenitra	wettest_day_mm	10	2017-12-11	48.0
+Khemisset	hottest_day_tmax	1	2021-07-10	47.82
+Khemisset	hottest_day_tmax	2	2022-07-24	47.77
+Khemisset	hottest_day_tmax	3	2003-08-01	47.65
+Khemisset	hottest_day_tmax	4	2003-07-31	46.95
+Khemisset	hottest_day_tmax	5	2016-07-19	46.75
+Khemisset	hottest_day_tmax	6	2025-06-29	46.73
+Khemisset	hottest_day_tmax	7	2023-08-06	46.71
+Khemisset	hottest_day_tmax	8	2022-07-13	46.67
+Khemisset	hottest_day_tmax	9	2012-08-10	46.62
+Khemisset	hottest_day_tmax	10	2020-07-07	46.58
+Khemisset	wettest_day_mm	1	2020-12-29	76.3
+Khemisset	wettest_day_mm	2	2010-11-30	72.5
+Khemisset	wettest_day_mm	3	2007-11-21	66.4
+Khemisset	wettest_day_mm	4	2025-07-27	63.0
+Khemisset	wettest_day_mm	5	2012-10-30	60.1
+Khemisset	wettest_day_mm	6	2020-09-25	55.5
+Khemisset	wettest_day_mm	7	2002-11-14	53.2
+Khemisset	wettest_day_mm	8	2025-12-16	47.7
+Khemisset	wettest_day_mm	9	2010-11-29	45.8
+Khemisset	wettest_day_mm	10	2017-12-11	43.0
+Khouribga	hottest_day_tmax	1	2023-08-06	46.95
+Khouribga	hottest_day_tmax	2	2024-07-24	46.86
+Khouribga	hottest_day_tmax	3	2024-07-23	46.59
+Khouribga	hottest_day_tmax	4	2023-08-07	46.32
+Khouribga	hottest_day_tmax	5	2021-08-14	46.25
+Khouribga	hottest_day_tmax	6	2021-08-13	46.04
+Khouribga	hottest_day_tmax	7	2012-07-16	45.94
+Khouribga	hottest_day_tmax	8	2023-07-11	45.92
+Khouribga	hottest_day_tmax	9	2023-08-05	45.89
+Khouribga	hottest_day_tmax	10	2022-07-13	45.76
+Khouribga	wettest_day_mm	1	2020-09-27	81.2
+Khouribga	wettest_day_mm	2	2010-11-30	75.6
+Khouribga	wettest_day_mm	3	2021-03-07	73.0
+Khouribga	wettest_day_mm	4	2014-11-28	57.6
+Khouribga	wettest_day_mm	5	2008-11-01	55.8
+Khouribga	wettest_day_mm	6	2007-11-21	50.8
+Khouribga	wettest_day_mm	7	2005-12-21	48.2
+Khouribga	wettest_day_mm	8	2010-03-02	45.7
+Khouribga	wettest_day_mm	9	2002-11-14	44.3
+Khouribga	wettest_day_mm	10	2025-12-16	43.5
+Laayoune	hottest_day_tmax	1	2025-08-09	46.7
+Laayoune	hottest_day_tmax	2	2009-07-30	45.13
+Laayoune	hottest_day_tmax	3	2016-08-09	45.05
+Laayoune	hottest_day_tmax	4	2009-07-31	45.03
+Laayoune	hottest_day_tmax	5	2016-08-05	44.92
+Laayoune	hottest_day_tmax	6	2009-07-29	44.87
+Laayoune	hottest_day_tmax	7	2025-08-10	44.71
+Laayoune	hottest_day_tmax	8	2007-07-29	44.69
+Laayoune	hottest_day_tmax	9	2010-07-11	44.61
+Laayoune	hottest_day_tmax	10	2013-08-14	43.99
+Laayoune	wettest_day_mm	1	2023-06-02	137.1
+Laayoune	wettest_day_mm	2	2020-10-09	88.3
+Laayoune	wettest_day_mm	3	2020-10-10	86.8
+Laayoune	wettest_day_mm	4	2016-10-26	80.6
+Laayoune	wettest_day_mm	5	2023-06-03	61.0
+Laayoune	wettest_day_mm	6	2015-10-22	52.8
+Laayoune	wettest_day_mm	7	2023-06-04	48.9
+Laayoune	wettest_day_mm	8	2006-01-23	47.3
+Laayoune	wettest_day_mm	9	2021-03-22	47.3
+Laayoune	wettest_day_mm	10	2020-10-11	44.6
+Larache	hottest_day_tmax	1	2025-06-30	40.2
+Larache	hottest_day_tmax	2	2025-06-29	39.99
+Larache	hottest_day_tmax	3	2022-07-24	39.91
+Larache	hottest_day_tmax	4	2016-07-19	39.84
+Larache	hottest_day_tmax	5	2022-07-14	39.46
+Larache	hottest_day_tmax	6	2004-06-29	39.4
+Larache	hottest_day_tmax	7	2020-07-07	39.34
+Larache	hottest_day_tmax	8	2025-08-11	39.31
+Larache	hottest_day_tmax	9	2023-08-22	39.29
+Larache	hottest_day_tmax	10	2012-06-26	39.08
+Larache	wettest_day_mm	1	2008-10-31	79.4
+Larache	wettest_day_mm	2	2002-11-14	78.7
+Larache	wettest_day_mm	3	2024-03-31	71.1
+Larache	wettest_day_mm	4	2010-11-29	68.3
+Larache	wettest_day_mm	5	2024-02-09	56.3
+Larache	wettest_day_mm	6	2009-12-21	54.8
+Larache	wettest_day_mm	7	2007-11-21	54.3
+Larache	wettest_day_mm	8	2012-10-30	53.9
+Larache	wettest_day_mm	9	2002-11-24	53.8
+Larache	wettest_day_mm	10	2010-11-30	52.8
+Marrakech	hottest_day_tmax	1	2023-08-06	45.35
+Marrakech	hottest_day_tmax	2	2021-07-09	44.97
+Marrakech	hottest_day_tmax	3	2024-07-23	44.96
+Marrakech	hottest_day_tmax	4	2021-07-23	44.8
+Marrakech	hottest_day_tmax	5	2021-08-13	44.7
+Marrakech	hottest_day_tmax	6	2024-07-24	44.67
+Marrakech	hottest_day_tmax	7	2003-07-29	44.61
+Marrakech	hottest_day_tmax	8	2012-07-16	44.61
+Marrakech	hottest_day_tmax	9	2016-07-15	44.51
+Marrakech	hottest_day_tmax	10	2021-08-15	44.49
+Marrakech	wettest_day_mm	1	2023-06-27	101.7
+Marrakech	wettest_day_mm	2	2014-11-28	98.7
+Marrakech	wettest_day_mm	3	2020-07-16	76.4
+Marrakech	wettest_day_mm	4	2022-04-04	55.5
+Marrakech	wettest_day_mm	5	2008-11-01	45.4
+Marrakech	wettest_day_mm	6	2020-03-14	39.3
+Marrakech	wettest_day_mm	7	2006-01-16	37.1
+Marrakech	wettest_day_mm	8	2025-12-16	35.6
+Marrakech	wettest_day_mm	9	2024-02-09	34.7
+Marrakech	wettest_day_mm	10	2020-11-26	34.0
+Meknes	hottest_day_tmax	1	2023-08-06	47.92
+Meknes	hottest_day_tmax	2	2021-08-14	47.27
+Meknes	hottest_day_tmax	3	2021-07-10	47.21
+Meknes	hottest_day_tmax	4	2022-07-13	47.16
+Meknes	hottest_day_tmax	5	2021-08-13	46.82
+Meknes	hottest_day_tmax	6	2023-07-10	46.75
+Meknes	hottest_day_tmax	7	2007-08-04	46.54
+Meknes	hottest_day_tmax	8	2024-07-24	46.36
+Meknes	hottest_day_tmax	9	2024-07-23	46.32
+Meknes	hottest_day_tmax	10	2003-07-29	46.27
+Meknes	wettest_day_mm	1	2020-03-13	97.8
+Meknes	wettest_day_mm	2	2010-11-30	90.1
+Meknes	wettest_day_mm	3	2020-12-29	83.3
+Meknes	wettest_day_mm	4	2025-12-16	58.9
+Meknes	wettest_day_mm	5	2012-10-30	57.8
+Meknes	wettest_day_mm	6	2003-11-16	56.4
+Meknes	wettest_day_mm	7	2002-11-14	56.1
+Meknes	wettest_day_mm	8	2011-11-04	52.7
+Meknes	wettest_day_mm	9	2008-01-03	52.2
+Meknes	wettest_day_mm	10	2007-04-20	50.9
+Midelt	hottest_day_tmax	1	2023-08-06	38.52
+Midelt	hottest_day_tmax	2	2024-07-12	37.89
+Midelt	hottest_day_tmax	3	2023-08-05	37.81
+Midelt	hottest_day_tmax	4	2024-07-11	37.79
+Midelt	hottest_day_tmax	5	2023-07-28	37.59
+Midelt	hottest_day_tmax	6	2024-08-07	37.5
+Midelt	hottest_day_tmax	7	2024-07-22	37.39
+Midelt	hottest_day_tmax	8	2023-08-02	37.38
+Midelt	hottest_day_tmax	9	2023-08-04	37.38
+Midelt	hottest_day_tmax	10	2024-08-06	37.36
+Midelt	wettest_day_mm	1	2021-09-20	768.8
+Midelt	wettest_day_mm	2	2022-04-04	486.5
+Midelt	wettest_day_mm	3	2022-04-05	72.5
+Midelt	wettest_day_mm	4	2021-09-21	56.5
+Midelt	wettest_day_mm	5	2015-09-28	55.0
+Midelt	wettest_day_mm	6	2020-04-24	51.0
+Midelt	wettest_day_mm	7	2024-10-28	45.5
+Midelt	wettest_day_mm	8	2008-10-10	43.6
+Midelt	wettest_day_mm	9	2004-05-23	43.5
+Midelt	wettest_day_mm	10	2024-09-07	42.3
+Mohammedia	hottest_day_tmax	1	2009-07-20	44.44
+Mohammedia	hottest_day_tmax	2	2010-08-26	43.5
+Mohammedia	hottest_day_tmax	3	2003-08-01	42.7
+Mohammedia	hottest_day_tmax	4	2012-08-10	42.5
+Mohammedia	hottest_day_tmax	5	2023-06-26	42.01
+Mohammedia	hottest_day_tmax	6	2016-07-19	41.5
+Mohammedia	hottest_day_tmax	7	2003-06-12	41.01
+Mohammedia	hottest_day_tmax	8	2010-08-09	40.67
+Mohammedia	hottest_day_tmax	9	2010-08-25	40.57
+Mohammedia	hottest_day_tmax	10	2012-06-26	40.32
+Mohammedia	wettest_day_mm	1	2021-03-07	207.9
+Mohammedia	wettest_day_mm	2	2020-09-27	102.3
+Mohammedia	wettest_day_mm	3	2010-11-30	73.7
+Mohammedia	wettest_day_mm	4	2020-09-09	66.7
+Mohammedia	wettest_day_mm	5	2002-11-14	65.8
+Mohammedia	wettest_day_mm	6	2020-09-12	64.8
+Mohammedia	wettest_day_mm	7	2010-11-29	63.2
+Mohammedia	wettest_day_mm	8	2021-03-08	55.3
+Mohammedia	wettest_day_mm	9	2007-11-21	55.0
+Mohammedia	wettest_day_mm	10	2025-07-27	54.6
+Nador	hottest_day_tmax	1	2023-07-10	44.06
+Nador	hottest_day_tmax	2	2023-07-18	43.86
+Nador	hottest_day_tmax	3	2023-07-11	43.52
+Nador	hottest_day_tmax	4	2023-07-12	43.03
+Nador	hottest_day_tmax	5	2012-08-17	42.96
+Nador	hottest_day_tmax	6	2023-08-26	42.92
+Nador	hottest_day_tmax	7	2004-08-24	42.9
+Nador	hottest_day_tmax	8	2012-08-11	42.87
+Nador	hottest_day_tmax	9	2012-08-02	42.83
+Nador	hottest_day_tmax	10	2025-08-18	42.8
+Nador	wettest_day_mm	1	2019-10-21	63.0
+Nador	wettest_day_mm	2	2008-10-26	62.5
+Nador	wettest_day_mm	3	2005-01-03	61.8
+Nador	wettest_day_mm	4	2021-07-16	55.1
+Nador	wettest_day_mm	5	2003-11-18	50.3
+Nador	wettest_day_mm	6	2011-11-04	49.3
+Nador	wettest_day_mm	7	2012-10-30	48.1
+Nador	wettest_day_mm	8	2018-10-31	47.9
+Nador	wettest_day_mm	9	2017-11-30	45.8
+Nador	wettest_day_mm	10	2003-11-17	43.9
+Ouarzazate	hottest_day_tmax	1	2023-08-01	40.26
+Ouarzazate	hottest_day_tmax	2	2024-07-13	40.23
+Ouarzazate	hottest_day_tmax	3	2024-07-22	40.17
+Ouarzazate	hottest_day_tmax	4	2024-07-12	40.02
+Ouarzazate	hottest_day_tmax	5	2023-08-02	39.97
+Ouarzazate	hottest_day_tmax	6	2024-07-24	39.9
+Ouarzazate	hottest_day_tmax	7	2024-08-08	39.84
+Ouarzazate	hottest_day_tmax	8	2023-07-30	39.81
+Ouarzazate	hottest_day_tmax	9	2024-07-14	39.78
+Ouarzazate	hottest_day_tmax	10	2018-07-26	39.75
+Ouarzazate	wettest_day_mm	1	2022-04-04	66.8
+Ouarzazate	wettest_day_mm	2	2023-06-27	63.8
+Ouarzazate	wettest_day_mm	3	2014-11-28	50.9
+Ouarzazate	wettest_day_mm	4	2015-09-28	43.0
+Ouarzazate	wettest_day_mm	5	2007-05-15	39.0
+Ouarzazate	wettest_day_mm	6	2014-11-21	34.1
+Ouarzazate	wettest_day_mm	7	2002-04-01	34.0
+Ouarzazate	wettest_day_mm	8	2014-09-21	32.6
+Ouarzazate	wettest_day_mm	9	2002-03-31	31.2
+Ouarzazate	wettest_day_mm	10	2011-03-11	29.5
+Ouezzane	hottest_day_tmax	1	2023-08-06	47.54
+Ouezzane	hottest_day_tmax	2	2021-07-10	47.45
+Ouezzane	hottest_day_tmax	3	2003-08-01	46.16
+Ouezzane	hottest_day_tmax	4	2024-07-24	46.13
+Ouezzane	hottest_day_tmax	5	2022-07-24	46.02
+Ouezzane	hottest_day_tmax	6	2025-08-17	45.92
+Ouezzane	hottest_day_tmax	7	2021-08-15	45.88
+Ouezzane	hottest_day_tmax	8	2024-07-23	45.88
+Ouezzane	hottest_day_tmax	9	2016-07-19	45.85
+Ouezzane	hottest_day_tmax	10	2022-07-13	45.8
+Ouezzane	wettest_day_mm	1	2002-11-14	104.8
+Ouezzane	wettest_day_mm	2	2010-11-29	87.9
+Ouezzane	wettest_day_mm	3	2024-03-31	78.0
+Ouezzane	wettest_day_mm	4	2010-11-30	77.9
+Ouezzane	wettest_day_mm	5	2008-10-31	76.4
+Ouezzane	wettest_day_mm	6	2012-10-30	75.3
+Ouezzane	wettest_day_mm	7	2024-03-30	72.3
+Ouezzane	wettest_day_mm	8	2024-02-09	68.4
+Ouezzane	wettest_day_mm	9	2007-11-21	65.8
+Ouezzane	wettest_day_mm	10	2003-10-31	60.8
+Oujda	hottest_day_tmax	1	2023-07-11	43.08
+Oujda	hottest_day_tmax	2	2024-07-31	42.57
+Oujda	hottest_day_tmax	3	2023-07-23	42.39
+Oujda	hottest_day_tmax	4	2024-07-11	42.34
+Oujda	hottest_day_tmax	5	2001-07-31	42.3
+Oujda	hottest_day_tmax	6	2023-07-10	42.17
+Oujda	hottest_day_tmax	7	2023-07-12	42.16
+Oujda	hottest_day_tmax	8	2021-07-11	42.14
+Oujda	hottest_day_tmax	9	2024-07-10	42.11
+Oujda	hottest_day_tmax	10	2023-08-10	42.1
+Oujda	wettest_day_mm	1	2001-11-10	69.9
+Oujda	wettest_day_mm	2	2012-11-13	60.5
+Oujda	wettest_day_mm	3	2008-10-25	44.8
+Oujda	wettest_day_mm	4	2003-01-31	44.4
+Oujda	wettest_day_mm	5	2021-07-17	42.0
+Oujda	wettest_day_mm	6	2011-05-20	39.7
+Oujda	wettest_day_mm	7	2008-12-14	38.5
+Oujda	wettest_day_mm	8	2004-03-14	38.1
+Oujda	wettest_day_mm	9	2004-11-13	36.6
+Oujda	wettest_day_mm	10	2012-11-10	36.1
+Rabat	hottest_day_tmax	1	2003-08-01	42.81
+Rabat	hottest_day_tmax	2	2006-07-11	41.06
+Rabat	hottest_day_tmax	3	2004-06-29	40.93
+Rabat	hottest_day_tmax	4	2023-06-26	39.84
+Rabat	hottest_day_tmax	5	2016-07-19	39.63
+Rabat	hottest_day_tmax	6	2009-07-20	39.58
+Rabat	hottest_day_tmax	7	2011-06-25	39.04
+Rabat	hottest_day_tmax	8	2012-06-26	38.97
+Rabat	hottest_day_tmax	9	2025-06-29	38.96
+Rabat	hottest_day_tmax	10	2020-07-07	38.54
+Rabat	wettest_day_mm	1	2020-09-27	136.4
+Rabat	wettest_day_mm	2	2020-09-25	126.6
+Rabat	wettest_day_mm	3	2025-07-27	87.0
+Rabat	wettest_day_mm	4	2007-11-21	73.4
+Rabat	wettest_day_mm	5	2025-07-28	63.3
+Rabat	wettest_day_mm	6	2012-10-30	61.5
+Rabat	wettest_day_mm	7	2010-11-30	61.4
+Rabat	wettest_day_mm	8	2010-11-29	61.2
+Rabat	wettest_day_mm	9	2002-11-14	59.3
+Rabat	wettest_day_mm	10	2021-03-07	54.0
+Safi	hottest_day_tmax	1	2009-07-20	35.89
+Safi	hottest_day_tmax	2	2011-07-01	35.59
+Safi	hottest_day_tmax	3	2015-05-12	34.99
+Safi	hottest_day_tmax	4	2025-08-11	34.98
+Safi	hottest_day_tmax	5	2025-06-28	34.72
+Safi	hottest_day_tmax	6	2004-07-23	34.6
+Safi	hottest_day_tmax	7	2010-08-08	34.14
+Safi	hottest_day_tmax	8	2010-08-11	33.17
+Safi	hottest_day_tmax	9	2020-07-07	33.04
+Safi	hottest_day_tmax	10	2003-07-31	32.75
+Safi	wettest_day_mm	1	2021-03-07	72.8
+Safi	wettest_day_mm	2	2014-11-28	67.7
+Safi	wettest_day_mm	3	2009-02-05	51.9
+Safi	wettest_day_mm	4	2024-02-09	46.9
+Safi	wettest_day_mm	5	2016-05-08	43.1
+Safi	wettest_day_mm	6	2018-11-21	42.4
+Safi	wettest_day_mm	7	2017-12-11	39.6
+Safi	wettest_day_mm	8	2010-11-29	38.7
+Safi	wettest_day_mm	9	2007-11-21	38.4
+Safi	wettest_day_mm	10	2002-11-14	37.5
+Settat	hottest_day_tmax	1	2009-07-20	47.16
+Settat	hottest_day_tmax	2	2023-06-26	46.94
+Settat	hottest_day_tmax	3	2012-07-17	46.79
+Settat	hottest_day_tmax	4	2024-07-24	46.79
+Settat	hottest_day_tmax	5	2010-08-26	46.73
+Settat	hottest_day_tmax	6	2020-07-07	46.65
+Settat	hottest_day_tmax	7	2012-07-16	46.5
+Settat	hottest_day_tmax	8	2021-08-14	46.36
+Settat	hottest_day_tmax	9	2023-08-11	46.19
+Settat	hottest_day_tmax	10	2003-08-01	46.1
+Settat	wettest_day_mm	1	2021-03-07	203.3
+Settat	wettest_day_mm	2	2021-05-22	87.5
+Settat	wettest_day_mm	3	2010-11-30	79.9
+Settat	wettest_day_mm	4	2020-09-12	74.6
+Settat	wettest_day_mm	5	2021-03-08	63.3
+Settat	wettest_day_mm	6	2021-05-25	63.3
+Settat	wettest_day_mm	7	2021-05-21	59.9
+Settat	wettest_day_mm	8	2014-11-28	59.7
+Settat	wettest_day_mm	9	2020-09-11	59.2
+Settat	wettest_day_mm	10	2020-09-09	56.9
+Tanger	hottest_day_tmax	1	2022-07-25	36.41
+Tanger	hottest_day_tmax	2	2010-08-11	35.91
+Tanger	hottest_day_tmax	3	2011-08-08	35.57
+Tanger	hottest_day_tmax	4	2024-08-18	35.38
+Tanger	hottest_day_tmax	5	2010-08-27	34.55
+Tanger	hottest_day_tmax	6	2023-08-19	34.29
+Tanger	hottest_day_tmax	7	2012-08-10	34.09
+Tanger	hottest_day_tmax	8	2017-08-04	34.07
+Tanger	hottest_day_tmax	9	2004-07-25	33.99
+Tanger	hottest_day_tmax	10	2023-08-11	33.92
+Tanger	wettest_day_mm	1	2005-02-28	86.4
+Tanger	wettest_day_mm	2	2010-11-27	76.4
+Tanger	wettest_day_mm	3	2008-10-31	59.3
+Tanger	wettest_day_mm	4	2010-11-29	58.3
+Tanger	wettest_day_mm	5	2021-01-06	55.8
+Tanger	wettest_day_mm	6	2009-12-23	54.4
+Tanger	wettest_day_mm	7	2024-03-31	53.5
+Tanger	wettest_day_mm	8	2009-12-21	52.4
+Tanger	wettest_day_mm	9	2009-12-25	50.6
+Tanger	wettest_day_mm	10	2024-03-30	49.4
+Taroudant	hottest_day_tmax	1	2024-07-12	45.65
+Taroudant	hottest_day_tmax	2	2024-07-10	45.39
+Taroudant	hottest_day_tmax	3	2024-07-11	45.36
+Taroudant	hottest_day_tmax	4	2024-07-24	45.29
+Taroudant	hottest_day_tmax	5	2024-07-23	45.27
+Taroudant	hottest_day_tmax	6	2023-08-10	45.04
+Taroudant	hottest_day_tmax	7	2023-07-13	44.98
+Taroudant	hottest_day_tmax	8	2012-07-16	44.92
+Taroudant	hottest_day_tmax	9	2023-08-11	44.91
+Taroudant	hottest_day_tmax	10	2023-07-12	44.84
+Taroudant	wettest_day_mm	1	2014-11-28	142.8
+Taroudant	wettest_day_mm	2	2013-03-04	69.9
+Taroudant	wettest_day_mm	3	2020-11-26	66.0
+Taroudant	wettest_day_mm	4	2008-11-01	46.9
+Taroudant	wettest_day_mm	5	2017-02-11	39.6
+Taroudant	wettest_day_mm	6	2014-11-21	38.4
+Taroudant	wettest_day_mm	7	2012-10-31	36.8
+Taroudant	wettest_day_mm	8	2002-03-31	35.6
+Taroudant	wettest_day_mm	9	2011-05-01	34.5
+Taroudant	wettest_day_mm	10	2014-11-22	34.1
+Taza	hottest_day_tmax	1	2024-07-11	46.17
+Taza	hottest_day_tmax	2	2024-07-10	45.83
+Taza	hottest_day_tmax	3	2024-07-16	45.32
+Taza	hottest_day_tmax	4	2023-07-11	45.18
+Taza	hottest_day_tmax	5	2024-07-30	45.01
+Taza	hottest_day_tmax	6	2005-07-15	44.85
+Taza	hottest_day_tmax	7	2023-07-08	44.47
+Taza	hottest_day_tmax	8	2021-07-23	44.46
+Taza	hottest_day_tmax	9	2023-07-23	44.46
+Taza	hottest_day_tmax	10	2024-08-11	44.43
+Taza	wettest_day_mm	1	2010-11-30	80.2
+Taza	wettest_day_mm	2	2011-11-04	66.9
+Taza	wettest_day_mm	3	2009-12-24	54.3
+Taza	wettest_day_mm	4	2013-11-23	53.4
+Taza	wettest_day_mm	5	2003-11-16	52.5
+Taza	wettest_day_mm	6	2018-02-26	49.9
+Taza	wettest_day_mm	7	2010-03-09	49.7
+Taza	wettest_day_mm	8	2003-11-18	48.5
+Taza	wettest_day_mm	9	2010-03-06	46.5
+Taza	wettest_day_mm	10	2016-02-27	45.7
+Tetouan	hottest_day_tmax	1	2021-08-13	43.34
+Tetouan	hottest_day_tmax	2	2009-07-21	43.17
+Tetouan	hottest_day_tmax	3	2004-08-24	43.15
+Tetouan	hottest_day_tmax	4	2012-08-10	43.15
+Tetouan	hottest_day_tmax	5	2003-08-01	42.92
+Tetouan	hottest_day_tmax	6	2017-07-13	42.77
+Tetouan	hottest_day_tmax	7	2023-07-17	42.51
+Tetouan	hottest_day_tmax	8	2025-08-17	42.36
+Tetouan	hottest_day_tmax	9	2005-08-07	42.26
+Tetouan	hottest_day_tmax	10	2012-08-09	41.8
+Tetouan	wettest_day_mm	1	2024-03-31	68.4
+Tetouan	wettest_day_mm	2	2002-11-14	63.0
+Tetouan	wettest_day_mm	3	2005-02-28	60.7
+Tetouan	wettest_day_mm	4	2024-03-30	58.7
+Tetouan	wettest_day_mm	5	2024-02-09	58.5
+Tetouan	wettest_day_mm	6	2008-10-31	54.4
+Tetouan	wettest_day_mm	7	2005-03-01	52.8
+Tetouan	wettest_day_mm	8	2010-11-29	47.3
+Tetouan	wettest_day_mm	9	2023-10-19	46.5
+Tetouan	wettest_day_mm	10	2003-10-31	45.7
+Tiznit	hottest_day_tmax	1	2023-08-11	43.26
+Tiznit	hottest_day_tmax	2	2017-08-06	42.34
+Tiznit	hottest_day_tmax	3	2009-07-29	42.19
+Tiznit	hottest_day_tmax	4	2012-07-17	41.99
+Tiznit	hottest_day_tmax	5	2009-07-28	41.79
+Tiznit	hottest_day_tmax	6	2009-07-20	41.74
+Tiznit	hottest_day_tmax	7	2020-08-26	41.69
+Tiznit	hottest_day_tmax	8	2025-08-09	41.68
+Tiznit	hottest_day_tmax	9	2010-08-25	41.53
+Tiznit	hottest_day_tmax	10	2025-08-10	41.51
+Tiznit	wettest_day_mm	1	2022-12-17	140.2
+Tiznit	wettest_day_mm	2	2014-11-28	109.1
+Tiznit	wettest_day_mm	3	2023-06-29	76.4
+Tiznit	wettest_day_mm	4	2020-11-26	62.2
+Tiznit	wettest_day_mm	5	2014-11-29	60.0
+Tiznit	wettest_day_mm	6	2013-03-04	54.8
+Tiznit	wettest_day_mm	7	2002-11-15	44.9
+Tiznit	wettest_day_mm	8	2008-11-01	43.2
+Tiznit	wettest_day_mm	9	2010-11-30	38.5
+Tiznit	wettest_day_mm	10	2011-05-01	35.4
+Zagora	hottest_day_tmax	1	2024-07-13	45.81
+Zagora	hottest_day_tmax	2	2023-07-30	45.72
+Zagora	hottest_day_tmax	3	2023-08-02	45.62
+Zagora	hottest_day_tmax	4	2023-07-31	45.47
+Zagora	hottest_day_tmax	5	2024-07-12	45.47
+Zagora	hottest_day_tmax	6	2023-08-01	45.28
+Zagora	hottest_day_tmax	7	2024-07-14	45.18
+Zagora	hottest_day_tmax	8	2023-07-06	45.13
+Zagora	hottest_day_tmax	9	2023-07-27	45.06
+Zagora	hottest_day_tmax	10	2023-08-06	45.06
+Zagora	wettest_day_mm	1	2023-02-17	37.3
+Zagora	wettest_day_mm	2	2014-11-28	32.6
+Zagora	wettest_day_mm	3	2019-10-13	31.5
+Zagora	wettest_day_mm	4	2022-04-04	31.2
+Zagora	wettest_day_mm	5	2002-03-31	28.7
+Zagora	wettest_day_mm	6	2014-11-22	21.8
+Zagora	wettest_day_mm	7	2009-03-27	20.7
+Zagora	wettest_day_mm	8	2002-04-01	20.1
+Zagora	wettest_day_mm	9	2023-02-16	18.7
+Zagora	wettest_day_mm	10	2025-12-13	18.1
