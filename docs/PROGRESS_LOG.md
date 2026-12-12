@@ -325,3 +325,11 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 **Next / handoff:**
 - Oussama: check references, page layout, final architecture figure (S1).
 - Bilal: ML sections and Related Work in article/main.tex; note the duplicate series.
+
+### 2026-12-12 | Oussama | O6 (data check)
+**Found / decisions:**
+- Hourly data (all columns except city) are identical for Azrou/Ifrane and for Berrechid/Casablanca/Mohammedia (md5 on the HDFS files): 34 distinct series.
+- /srv/meteo-data/clean_nasa/ does not exist on the server, although the B1 entry says it does.
+
+**Next / handoff:**
+- Bilal: mention the 34 distinct series in the ML sections (pooled and per-city results include duplicates); check the shared copy path.
