@@ -15,7 +15,7 @@
 | O3 | MapReduce jobs | done |
 | O4 | Hive analysis | done |
 | O5 | Benchmarks | done |
-| O6 | Article: infrastructure parts | todo |
+| O6 | Article: infrastructure parts | in progress |
 
 ### O1. Server setup
 - [x] Install Java, Hadoop (HDFS + YARN), Spark, Hive on the Oracle server (ARM-compatible versions)

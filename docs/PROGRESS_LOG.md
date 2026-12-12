@@ -313,3 +313,15 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 
 **Next / handoff:**
 - Bilal: write the ML sections in English; B5 is dropped.
+
+### 2026-12-12 | Oussama | O6
+**Done:**
+- article/main.tex (IEEE): drafted Introduction, Architecture, Setup, benchmark results and Climate Trends.
+
+**Found / decisions:**
+- Azrou = Ifrane and Berrechid = Casablanca = Mohammedia in yearly temperature and rainfall: 34 distinct series out of 37.
+- 2001-2025, mean of distinct series: temperature +0.44 C/decade (p=0.004); rainfall -21 mm/decade (p=0.55, not significant).
+
+**Next / handoff:**
+- Oussama: check references, page layout, final architecture figure (S1).
+- Bilal: ML sections and Related Work in article/main.tex; note the duplicate series.
