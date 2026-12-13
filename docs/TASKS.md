@@ -68,14 +68,14 @@
 | B1 | Data collection and cleaning | done |
 | B2 | PySpark feature engineering | done |
 | B3 | Spark MLlib models | done |
-| B4 | Dashboard | in progress | 
-| B5 | Optional: live Kafka layer | todo |
-| B6 | Article: ML parts | in progress |
+| B4 | Dashboard | done | 
+| B5 | Optional: live Kafka layer | todo in the future |
+| B6 | Article: ML parts | done |
 
 ### B1. Data collection and cleaning
 - [x] Download script for 37 Moroccan cities, hourly 2001-2025 (NASA POWER, because the Open-Meteo daily limit blocked the download)
 - [x] Cleaning (duplicates, missing years, units), Open-Meteo column names and order (9 weather variables)
-- [x] Final CSV in HDFS `/meteo/clean/weather` and `/srv/meteo-data/clean_nasa/`; scripts in `ingestion/`
+- [x] Final CSV in HDFS `/meteo/clean/weather` and in `~/clean/` on the server (user `bilal`); scripts in `ingestion/`
 - [x] Short data description (rows, columns, ranges) in `PROGRESS_LOG.md`
 
 ### B2. PySpark feature engineering
@@ -93,18 +93,18 @@
 - [x] Training time per model (indicative, shared server; O5 to re-measure)
 
 ### B4. Dashboard
-- [ ] Climate trends (from the MapReduce/Hive outputs)
-- [ ] Real vs predicted temperature
-- [ ] Model selection and basic interactivity
-- [ ] Runs on the server and is reachable through an SSH tunnel; screenshots for the article
+- [x] Climate trends (from the MapReduce yearly output, 37 cities; Hive not used)
+- [x] Real vs predicted temperature (last 14 days of the test set, all models)
+- [x] Model selection and basic interactivity (city, models, one-hour prediction replay)
+- [x] Runs on the server and is reachable through an SSH tunnel; screenshots for the article
 
 ### B5. Optional: live Kafka layer
 - [ ] Only if everything else is done: Visual Crossing + Kafka pipeline from the PFE, adapted to the server
 
 ### B6. Article (ML side)
-- [ ] Related Work
-- [ ] ML parts of Methodology (features, models, evaluation protocol)
-- [ ] ML parts of Results and Discussion (metrics tables, prediction figures, baseline comparison)
+- [x] Related Work
+- [x] ML parts of Methodology (features, models, evaluation protocol)
+- [x] ML parts of Results and Discussion (metrics tables, prediction figures, baseline comparison)
 
 ---
 

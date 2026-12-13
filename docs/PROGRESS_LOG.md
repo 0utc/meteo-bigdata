@@ -67,8 +67,7 @@
 |---|---|---|
 | NameNode UI | 9870 | running |
 | YARN ResourceManager UI | 8088 | running |
-| Streamlit dashboard | 8501 | not running |
-
+| Streamlit dashboard | 8501 | running (tmux session dash, user bilal) |
 ### Task status summary
 See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 done, B4 and B6 in progress.
 
@@ -345,3 +344,29 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 
 **Next / handoff:**
 - Bilal: send dashboard run instructions for the README.
+
+### 2026-12-13 | Bilal | B3c, B4, B6
+**Done:**
+- B3c: `spark_ml/b3c_predictions.py` loads the 5 saved models and writes the predictions of the last 14 days of the test set (2025-12-18 to 2025-12-31) and the RMSE/MAE per city for every model: `/meteo/output/ml/predictions_all`, `/meteo/output/ml/by_city_all`.
+- B4: Streamlit dashboard `dashboard/app.py` (dark Peach Sorbet theme), 3 tabs: climate trends of the 37 cities (from the MapReduce yearly output `/meteo/output/mr/year`), model comparison (metrics, error per city, feature importance), real vs predicted temperature with a "predict the next hour" replay. Runs on the server (tmux session `dash`, port 8501) and is opened through an SSH tunnel.
+- B6: ML parts of the article written in `article/ml_parts.tex` (blocks to merge into the main.tex of the article) with `article/refs_ml.bib`.
+
+**Found / decisions:**
+- Timestamps: the POWER hourly API returns local solar time (LST) by default and our download did not set `time-standard`, so all timestamps are LST (offset from UTC derived from the longitude, 15-degree bands). This answers the open question of the previous entry. It is consistent within a city and does not affect the forecasting task, but it differs from Morocco's legal time by 1-2 h and from the Open-Meteo/PFE data.
+- Identical series: some close cities appear to share one NASA grid cell (reported: Azrou = Ifrane; Berrechid = Casablanca = Mohammedia), which would give about 34 distinct series instead of 37. To confirm with an md5 comparison of the data columns (a one-hour shift is possible between cities in different LST bands). No retraining needed; per-city results of such cities are not independent and the global metrics count them more than once. To be stated in the article (Data, Limitations).
+- The yearly-mean heatmap shows 2018 as a cooler year for all cities. The Open-Meteo series of Al Hoceima (PFE) shows the same dip (17.51 degC in 2018, 18.27 in 2017, 18.07 in 2019). Cause not investigated.
+- An out-of-time check on 2026 data was considered and skipped for lack of time: the dashboard shows the last 14 days of 2025 (held-out test data, never used for training).
+
+**Commands / paths / versions worth remembering:**
+- Dashboard data: `hdfs dfs -getmerge /meteo/output/ml/<metrics|metrics_full|predictions_all|by_city_all|importances> ~/dashboard_data/<name>.csv` and `hdfs dfs -getmerge /meteo/output/mr/year ~/dashboard_data/year.tsv`.
+- Tunnel: `ssh -o ServerAliveInterval=30 -L 8501:localhost:8501 bilal@<SERVER_IP>`, then http://localhost:8501.
+- Python packages in `~/venv`: streamlit, plotly, pandas.
+
+**Problems and fixes:**
+- Dashboard crash on the one-hour prediction: Spark writes timestamps ending with Z, pandas read them with a time zone and the comparison with a naive time always failed. Fixed by dropping the time zone when reading.
+- The dashboard showed one city because it read an old `year.tsv`; fixed by copying the new MapReduce output (the app now reloads files when they change).
+- The tunnel dropped after a while and the widgets froze ("CONNECTING"); fixed with `ServerAliveInterval`.
+
+**Next / handoff:**
+- Bilal: merge `article/ml_parts.tex` into the article `main.tex`, fill the red TODOs, take the dashboard screenshots.
+- Oussama: nothing new is required from Bilal's side; the dashboard keeps using `/meteo/output/mr/year` (if the MapReduce output is regenerated, run the getmerge command above and restart the dashboard).
