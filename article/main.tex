@@ -2,11 +2,33 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx,booktabs,cite,url,xcolor,tikz}
+\usepackage{float}   % [H]: floats stay exactly where they are written
+\newif\ifhascuted
+\IfFileExists{cuted.sty}{\usepackage{cuted}\hascutedtrue}{\hascutedfalse}  % strip if installed
 \usetikzlibrary{positioning}
 \graphicspath{{../benchmarks/}{figures/}}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\fig}[2]{\IfFileExists{../benchmarks/#1}{\includegraphics[width=#2]{#1}}{\todo{missing figure}}}
 \newcommand{\safeimg}[1]{\IfFileExists{figures/#1}{\includegraphics[width=\columnwidth]{#1}}{\todo{missing figure}}}
+% Full-width figure. With cuted it is inserted exactly in the text flow;
+% without cuted it falls back to a column-width [H] figure (exact position).
+\makeatletter
+\ifhascuted
+\newcommand{\stripfig}[4]{% file, width, caption, label
+  \begin{strip}
+    \centering
+    \IfFileExists{figures/#1}{\includegraphics[width=#2]{#1}}{\todo{missing figure}}\par\vspace{2mm}
+    \def\@captype{figure}\caption{#3}\label{#4}
+    \vspace{2mm}
+  \end{strip}}
+\else
+\newcommand{\stripfig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figures/#1}{\includegraphics[width=\columnwidth]{#1}}{\todo{missing figure}}
+    \caption{#3}\label{#4}
+  \end{figure}}
+\fi
+\makeatother
 
 \begin{document}
 \title{Analysis and Forecasting of Historical Weather Data of Moroccan Cities on a Big Data Platform}
@@ -16,32 +38,45 @@ Universit\'e Abdelmalek Essa\^adi, FST Al Hoceima, Morocco}}
 \maketitle
 
 \begin{abstract}
-Hourly weather records for many locations quickly reach millions of rows. We build and evaluate an end-to-end pipeline on the Hadoop ecosystem for 37 Moroccan cities over 2001--2025 (8.1~million hourly records from NASA POWER, 574~MB, 34 distinct series), running on a single ARM node with 2 cores and 12~GB of RAM. The data are stored in HDFS, aggregated by day, month and year with MapReduce, analysed with Hive, and used to train Spark MLlib models that forecast the temperature of the next hour. On a chronological test set (2021--2025), Linear Regression reaches an RMSE of 0.490~$^\circ$C against 1.309~$^\circ$C for the persistence baseline, while Random Forest and Gradient-Boosted Trees reach 0.739--0.826~$^\circ$C. Yearly aggregates show a mean warming of 0.44~$^\circ$C per decade. On replicated data of up to 1~GB, Spark in local mode with two cores is the fastest engine (37.9~s against 151.3~s for MapReduce), and on the real data combining small input files reduces the MapReduce time by 44\%. Results are shown in a Streamlit dashboard. The study is limited by the gridded data (several cities share identical series), the replicated benchmark data and the single-node platform.
+Hourly weather records for many locations quickly reach millions of rows. We build and evaluate an end-to-end pipeline on the Hadoop ecosystem for 37 Moroccan cities over 2001--2025 (8.1~million hourly NASA POWER records, 574~MB), running on a single ARM node with 2 cores and 12~GB of RAM. The data are stored in HDFS, aggregated with MapReduce, analysed with Hive, and used to train Spark MLlib models that forecast the temperature of the next hour. On a chronological test set (2021--2025), Linear Regression reaches an RMSE of 0.490~$^\circ$C against 1.309~$^\circ$C for the persistence baseline and outperforms Random Forest and Gradient-Boosted Trees. Yearly aggregates show a mean warming of 0.44~$^\circ$C per decade. In the benchmarks, Spark in local mode is the fastest engine, and combining small input files reduces the MapReduce time on the real data by 44\%. The study is limited by the gridded data, the replicated benchmark data and the single-node platform.
 \end{abstract}
 \begin{IEEEkeywords}
 Big Data, Hadoop, MapReduce, Hive, Apache Spark, weather forecasting
 \end{IEEEkeywords}
 
 \section{Introduction}
-Historical weather records support the study of climate trends and the short-term forecasting of weather parameters. Hourly series covering many locations over long periods reach millions of rows, which motivates distributed storage and processing. In this work we build an end-to-end pipeline on the Hadoop ecosystem for 37 Moroccan cities over 2001--2025. Data are stored in HDFS~\cite{hdfs}, aggregated with MapReduce~\cite{mapreduce}, analysed with Hive~\cite{hive}, and used to train forecasting models with Spark MLlib~\cite{spark,mllib}. The prediction target is the air temperature of the next hour.
+Historical weather records support the study of climate trends and the short-term forecasting of weather parameters. Hourly series covering many locations over long periods reach millions of rows, which motivates distributed storage and processing. The Hadoop ecosystem offers such tools: HDFS~\cite{hdfs} for storage, MapReduce~\cite{mapreduce} and Hive~\cite{hive} for batch analysis, and Spark with MLlib~\cite{spark,mllib} for in-memory processing and machine learning.
 
-Our contributions are: (i) a reproducible pipeline on a small ARM server; (ii) a comparison of MapReduce, Hive and Spark on the same daily aggregation; (iii) a measurement of the effect of small input files on MapReduce; and (iv) an evaluation of forecasting models. Because the platform has a single node, we study parallelism across CPU cores and do not claim multi-node scalability.
+Existing studies that apply these tools to weather or climate data typically examine one component, for example a MapReduce aggregation~\cite{duffy2012} or a single model trained on Spark~\cite{swe2019}. In the literature we reviewed, we did not find a study that, for Moroccan cities, runs the same aggregation on MapReduce, Hive and Spark, measures the cost of each on real data, and evaluates next-hour forecasting models against a persistence baseline within one pipeline. This work addresses that gap on a small, low-cost platform.
+
+We build an end-to-end pipeline for 37 Moroccan cities over 2001--2025. The prediction target is the air temperature of the next hour. Our contributions are: (i) a documented end-to-end pipeline on a small ARM server; (ii) a comparison of MapReduce, Hive and Spark on the same daily aggregation; (iii) a measurement of the effect of small input files on MapReduce; and (iv) an evaluation of forecasting models and of climate trends derived from the aggregates. Because the platform has a single node, we study parallelism across CPU cores and do not claim multi-node scalability.
+
+The rest of the paper is organized as follows. Section~II reviews related work. Section~III describes the data, the architecture and the forecasting models. Section~IV presents the experimental setup and the evaluation protocols. Section~V reports and discusses the results. Section~VI lists the limitations, and Section~VII concludes.
 
 \section{Related Work}
-Persistence is a standard reference forecast at very short horizons. Tree ensembles such as random forests~\cite{ml_breiman2001} and gradient boosting~\cite{ml_friedman2001,ml_chen2016} are widely applied to tabular weather features, and recurrent networks~\cite{ml_hochreiter1997} model temporal dependence directly. Deep learning models trained on reanalysis data, such as GraphCast~\cite{ml_lam2023} and Pangu-Weather~\cite{ml_bi2023}, reported medium-range global forecast skill competitive with operational numerical weather prediction, and WeatherBench~\cite{ml_rasp2020} provides a common benchmark. These works rely on reanalysis products such as ERA5~\cite{ml_hersbach2020} and MERRA-2~\cite{ml_gelaro2017}. MLlib~\cite{mllib} brings distributed learning algorithms to Spark.
-% OPTIONAL: add 2--3 verified studies that apply Hadoop or Spark to meteorological or climate data.
-Unlike global deep learning forecasters, we target next-hour temperature for Moroccan cities and compare Spark MLlib models with a persistence baseline in a reproducible distributed pipeline.
+\subsection{Big Data Processing of Weather and Climate Data}
+Duffy et al.~\cite{duffy2012} evaluated Hadoop MapReduce for canonical operations such as average, minimum, maximum and standard deviation over NASA reanalysis and satellite products, as a way to speed up the first steps of climate analysis workflows. Swe et al.~\cite{swe2019} applied random forests in Apache Spark to weather prediction. MLlib~\cite{mllib} brings distributed learning algorithms to Spark. These works use one framework or one model at a time and do not compare processing engines on the same task.
+
+\subsection{Machine Learning for Weather Forecasting}
+Persistence is a standard reference forecast at very short horizons. Tree ensembles such as random forests~\cite{ml_breiman2001} and gradient boosting~\cite{ml_friedman2001,ml_chen2016} are widely applied to tabular weather features, and recurrent networks~\cite{ml_hochreiter1997} model temporal dependence directly. Deep learning models trained on reanalysis data, such as GraphCast~\cite{ml_lam2023} and Pangu-Weather~\cite{ml_bi2023}, reported medium-range global forecast skill competitive with operational numerical weather prediction, and WeatherBench~\cite{ml_rasp2020} provides a common benchmark. These works rely on reanalysis products such as ERA5~\cite{ml_hersbach2020} and MERRA-2~\cite{ml_gelaro2017}.
+
+\subsection{Climate Trends in Morocco}
+Driouech et al.~\cite{driouech2021} analysed daily data from 30 meteorological stations over 1960--2016 and found a significant warming trend of 0.33~$^\circ$C per decade, together with more warm extremes and fewer cold extremes, while annual precipitation trends were mostly negative but spatially less consistent. Such studies rely on station records and are not tied to a distributed processing pipeline.
+
+Unlike global deep learning forecasters, we target next-hour temperature for Moroccan cities and compare Spark MLlib models with a persistence baseline, in a documented distributed pipeline that also produces the yearly aggregates used for the trend analysis.
 
 \section{Methodology and Proposed Architecture}
 \subsection{Data}
-We use hourly data from NASA POWER~\cite{power}, a satellite and reanalysis based product (not station measurements). Timestamps are in Local Solar Time, the default of the hourly API. The cleaned dataset has 37 cities and 219\,144 hourly timestamps per city, for 8\,108\,328 rows (574~MB). One city (Tan-Tan) was excluded because its download was incomplete. Duplicates were removed, missing values are left empty, surface pressure was converted from kPa to hPa and wind speed from m/s to km/h. Because the product is gridded, nearby cities can share the same values: Azrou and Ifrane, and likewise Berrechid, Casablanca and Mohammedia, have identical hourly values for all weather variables, which leaves 34 distinct series.
+We use hourly data from NASA POWER~\cite{power}, a satellite and reanalysis based product (not station measurements). Timestamps are in Local Solar Time, the default of the hourly API. The cleaned dataset has 37 cities and 219\,144 hourly timestamps per city, for 8\,108\,328 rows (574~MB). One city (Tan-Tan) was excluded because its download was incomplete. Duplicates were removed, missing values are left empty, surface pressure was converted from kPa to hPa and wind speed from m/s to km/h.
 
-Nine variables are kept and renamed to the Open-Meteo conventions: temperature at 2~m, relative humidity, surface pressure, wind speed at 10~m, precipitation, cloud cover, wind direction, shortwave radiation and dew point. Open-Meteo~\cite{ml_openmeteo} was considered first, but its request limits made a multi-city download over 25 years too slow for the project schedule, so NASA POWER was used instead. Local solar time is an offset from UTC derived from the longitude (15$^\circ$ bands), so the timestamps can differ by one to two hours from Morocco's legal time and between western and eastern cities. This is consistent within each city and does not affect the forecasting task, but it prevents an hour-by-hour comparison with sources that use legal time or UTC. The identical series were found by a checksum comparison of the timestamps and the nine variables of the 37 files. We kept all 37 files so that the dataset is exactly what the download produced and the models were not retrained, but the per-city results of cities of a same group are identical and are not independent evidence, and the global metrics count these groups more than once. Computed as the root of the mean per-city MSE, the Linear Regression RMSE over the 34 distinct series is 0.492\,$^\circ$C, against 0.490\,$^\circ$C on all 37 files.
+Nine variables are kept and renamed to the Open-Meteo conventions: temperature at 2~m, relative humidity, surface pressure, wind speed at 10~m, precipitation, cloud cover, wind direction, shortwave radiation and dew point. Open-Meteo~\cite{ml_openmeteo} was considered first, but its request limits made a multi-city download over 25 years too slow for the project schedule, so NASA POWER was used instead.
+
+Because the product is gridded, nearby cities can share the same values. A checksum comparison of the timestamps and the nine variables of the 37 files shows that Azrou and Ifrane, and likewise Berrechid, Casablanca and Mohammedia, have identical hourly values for all weather variables, which leaves 34 distinct series. All 37 files were kept; the consequences are discussed in Section~VI.
 
 \subsection{Architecture}
-Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, outputs and models. YARN~\cite{yarn} schedules the MapReduce, Hive and Spark jobs.
+Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, outputs and models. YARN~\cite{yarn} schedules the MapReduce, Hive and Spark jobs. The dashboard reads the MapReduce yearly output and the Spark ML outputs; Hive results are exported as TSV files for the analysis.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[font=\footnotesize,
  b/.style={draw,rounded corners,minimum height=6mm,minimum width=21mm,align=center}]
@@ -52,7 +87,8 @@ Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, output
 \node[b,right=4mm of hive] (spark) {Spark MLlib};
 \node[b,below=6mm of hive] (dash) {Streamlit dashboard};
 \draw[->] (src) -- (hdfs);
-\foreach \n in {mr,hive,spark} {\draw[->] (hdfs) -- (\n); \draw[->] (\n) -- (dash);}
+\foreach \n in {mr,hive,spark} {\draw[->] (hdfs) -- (\n);}
+\draw[->] (mr) -- (dash); \draw[->] (spark) -- (dash);
 \end{tikzpicture}
 \caption{Pipeline architecture.}
 \label{fig:arch}
@@ -61,15 +97,10 @@ Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, output
 \subsection{Batch Processing}
 A Hadoop Streaming job in Python computes, per city and per day, month or year, the average, minimum and maximum of temperature and humidity, and the total and hourly maximum of precipitation. A combiner merges partial counts, sums and extrema before the shuffle. Hive external tables over the same files support yearly and monthly temperature trends, humidity and rainfall analysis, seasonal comparison, extreme days and city comparison. A rainy day is a day with at least 1~mm of precipitation.
 
-\subsection{Forecasting Models and Evaluation Protocol}
-\paragraph{Features.} Features are built with the PySpark DataFrame API, and every window is computed per city in time order. The 26 features are: the current values of seven weather variables and the sine and cosine of wind direction; temperature at lags of 1, 2, 3, 6, 12, 24, 48 and 168 hours; the rolling mean (24~h, 168~h) and standard deviation (24~h) of temperature; 3-hour changes of pressure and humidity; and cyclic encodings of hour of day and day of year. Missing weather values are forward-filled within each city, which uses past data only. Dew point is excluded because it is a function of temperature and humidity. The target is the temperature at $H+1$.
+\subsection{Forecasting Models}
+\paragraph{Features} Features are built with the PySpark DataFrame API, and every window is computed per city in time order. The 26 features are: the current values of seven weather variables and the sine and cosine of wind direction; temperature at lags of 1, 2, 3, 6, 12, 24, 48 and 168 hours; the rolling mean (24~h, 168~h) and standard deviation (24~h) of temperature; 3-hour changes of pressure and humidity; and cyclic encodings of hour of day and day of year. Missing weather values are forward-filled within each city, which uses past data only. Dew point is excluded because it is a function of temperature and humidity. The target is the temperature at $H+1$.
 
-\paragraph{Models and protocol.} We compare a persistence baseline ($\hat{y}_{H+1}=T_H$) with three Spark MLlib regressors. Linear Regression uses standardized inputs and the full training set. Random Forest (30 trees, depth 8) and Gradient-Boosted Trees (30 iterations, depth 5) were first trained on a 10\% sample of the training set because of the limited resources of the node, and then on the full training set with 20 trees and 20 iterations. The split is chronological and not shuffled: 2001--2020 for training (80\%) and 2021--2025 for testing (20\%, 1\,621\,451 records). We report $R^2$,
-\begin{equation}
-\mathrm{MAE}=\frac{1}{n}\sum_i |y_i-\hat{y}_i|,\quad
-\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_i (y_i-\hat{y}_i)^2}.
-\end{equation}
-All cities appear in both periods, so the test measures generalization in time and not to unseen cities. No hyperparameter search was performed.
+\paragraph{Models} We compare a persistence baseline ($\hat{y}_{H+1}=T_H$) with three Spark MLlib regressors. Linear Regression uses standardized inputs and the full training set. Random Forest (30 trees, depth 8) and Gradient-Boosted Trees (30 iterations, depth 5) were first trained on a 10\% sample of the training set because of the limited resources of the node, and then on the full training set with 20 trees and 20 iterations.
 
 \section{Implementation and Experimental Setup}
 \subsection{Platform}
@@ -81,11 +112,21 @@ MapReduce outputs were compared with pandas on the same data: the 337\,847 daily
 \subsection{Benchmark Protocol}
 The benchmarked task is the daily aggregation per city, with five configurations: MapReduce, Hive (on MapReduce), Spark on YARN (2 executors with 1 core, 1~GB each, 2~GB driver), and Spark \texttt{local[1]} and \texttt{local[2]} (3~GB driver). Two reducers or shuffle partitions are used. Times are wall-clock, including job startup; the page cache was not cleared. Each measurement is repeated 3 times on an otherwise idle server, and we report mean and standard deviation.
 
-Two datasets are used. The \emph{replicated} sets (about 100~MB, 500~MB and 1~GB) are 14, 70 and 143 copies of an earlier single-city dataset (Al Hoceima, 2015--2025, 96\,432 rows), each copy renamed as a distinct city. They are \textbf{not real additional data} and serve only to test scaling. Each set is a single file. The \emph{real} set is the 37-city NASA POWER data, stored as 37 files.
+Two datasets are used. The \emph{replicated} sets (about 100~MB, 500~MB and 1~GB) are 14, 70 and 143 copies of an earlier single-city dataset (an Open-Meteo hourly series for Al Hoceima, 2015--2025, 96\,432 rows), each copy renamed as a distinct city. They are not real additional data and serve only to test scaling. Each set is a single file. The \emph{real} set is the 37-city NASA POWER data, stored as 37 files.
+
+\subsection{Forecast Evaluation Protocol}
+The split is chronological and not shuffled: 2001--2020 for training (80\%) and 2021--2025 for testing (20\%, 1\,621\,451 records). We report $R^2$,
+\begin{equation}
+\mathrm{MAE}=\frac{1}{n}\sum_i |y_i-\hat{y}_i|,\quad
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_i (y_i-\hat{y}_i)^2}.
+\end{equation}
+All cities appear in both periods, so the test measures generalization in time and not to unseen cities. No hyperparameter search was performed.
 
 \section{Results and Discussion}
 \subsection{Scaling on Replicated Data}
-\begin{table}[t]
+Table~\ref{tab:rep} and Fig.~\ref{fig:size} show that all engines produce the same number of output rows and differ in time. From 100~MB to 1~GB, MapReduce time grows by a factor of 4.0, the largest increase. Hive and Spark on YARN vary much less, which suggests a large fixed startup cost. From \texttt{local[1]} to \texttt{local[2]}, the speedup is 1.05, 1.26 and 1.38: parallelism pays off more as the data grows, but stays below the ideal value of 2. The MapReduce tasks are Python processes while Hive and Spark execute on the JVM, so this compares implementations and not only frameworks.
+
+\begin{table}[H]
 \centering
 \caption{Time in seconds, mean (std), \emph{replicated} data}
 \label{tab:rep}
@@ -102,17 +143,17 @@ Spark local[2] & 19.0 (0.1) & 27.4 (0.5) & 37.9 (0.5)\\
 \end{tabular}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \safeimg{fig_time_vs_size.png}
-\caption{Daily aggregation time versus size (replicated data).}
+\caption{Daily aggregation time versus size (replicated data). Legend: hive = Hive; mr = MapReduce; spark\_local1 and spark\_local2 = Spark in local mode with 1 and 2 cores; spark\_yarn = Spark on YARN.}
 \label{fig:size}
 \end{figure}
 
-Table~\ref{tab:rep} and Fig.~\ref{fig:size} show that all engines produce the same number of output rows and differ in time. From 100~MB to 1~GB, MapReduce time grows by a factor of 4.0, the largest increase. Hive and Spark on YARN vary much less, which suggests a large fixed startup cost. From \texttt{local[1]} to \texttt{local[2]}, the speedup is 1.05, 1.26 and 1.38: parallelism pays off more as the data grows, but stays below the ideal value of 2. The MapReduce tasks are Python processes while Hive and Spark execute on the JVM, so this compares implementations and not only frameworks.
-
 \subsection{Real Dataset and Small Files}
-\begin{table}[t]
+On the real data (Table~\ref{tab:real}), MapReduce is slower than on the larger 1~GB replicated set. By default it created one map task for each of the 37 files. Combining files with \texttt{CombineTextInputFormat} (maximum split 128~MB) reduced the map tasks to 5 and the mean time from 193.0~s to 107.5~s (1.8 times faster). The number and size of files therefore can matter as much as the total volume. The speedup of Spark from one to two cores is 1.26.
+
+\begin{table}[H]
 \centering
 \caption{Time in seconds on the real 574 MB dataset}
 \label{tab:real}
@@ -130,46 +171,26 @@ MapReduce, combined input (5 map tasks) & 107.5 & 8.4\\
 \end{tabular}
 \end{table}
 
-On the real data (Table~\ref{tab:real}), MapReduce is slower than on the larger 1~GB replicated set. By default it created one map task for each of the 37 files. Combining files with \texttt{CombineTextInputFormat} (maximum split 128~MB) reduced the map tasks to 5 and the mean time from 193.0~s to 107.5~s (1.8 times faster). The number and size of files therefore matter as much as the total volume. The speedup of Spark from one to two cores is 1.26.
-
-\subsection{Model Training Time}
-\begin{table}[t]
-\centering
-\caption{MLlib training time in seconds, \texttt{local[2]}, 3 runs}
-\label{tab:train}
-\begin{tabular}{lccc}
-\toprule
-Model & Train data & Mean & Std\\
-\midrule
-Linear Regression & 100\% & 21.6 & 2.6\\
-Random Forest (30 trees) & 10\% & 56.2 & 11.9\\
-GBT (30 iterations) & 10\% & 51.3 & 1.3\\
-Random Forest (20 trees) & 100\% & 313.2 & 5.1\\
-GBT (20 iterations) & 100\% & 458.6 & 3.7\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:train} reports fitting time only, with the training data cached beforehand. The 10\% and 100\% runs use different numbers of trees or iterations, so they are not a strict data-size comparison.
-
 \subsection{Climate Trends}
 We average the yearly Hive results over the 34 distinct series and fit a least-squares linear trend over 2001--2025. Mean annual temperature rises by 0.44~$^\circ$C per decade ($p=0.004$). The trend is positive for all 34 series and significant ($p<0.05$) for 28 of them, ranging from 0.03 (Dakhla) to 0.92~$^\circ$C per decade (Taza). The four warmest years are the last four (2022--2025), and the mean rises from 18.37~$^\circ$C in 2001--2010 to 18.99~$^\circ$C in 2016--2025.
 
 Rainfall shows high year-to-year variability, from 236~mm (2023) to 727~mm (2010) on average. Its trend of $-21$~mm per decade is not significant ($p=0.55$): 24 series decrease, 10 increase, and only 2 trends are significant. The number of rainy days decreases in all series (on average $-4.1$ per decade), but the trend of the average is not significant either ($p=0.24$). These results describe a gridded product over 25 years; the tests ignore autocorrelation and multiple testing, so they are indications and not climate attribution.
 
-Fig.~\ref{fig:ml-heat} shows the yearly mean temperature of every city. The rows differ by climate: the mountain cities Midelt, Ifrane and Azrou are the coolest, and Zagora, Laayoune, Taroudant, Agadir and Dakhla are among the warmest. One column, the year 2018, is cooler for all cities (mean of the 37 city means: 17.31\,$^\circ$C in 2018 against 18.98\,$^\circ$C in 2017 and 18.32\,$^\circ$C in 2019). This is not specific to NASA POWER: in the Open-Meteo series of Al Hoceima from the earlier dataset the annual mean temperature is also lower in 2018 (17.51\,$^\circ$C) than in 2017 (18.27\,$^\circ$C) and 2019 (18.07\,$^\circ$C). % Al Hoceima values checked against AlHoceima_Weather_Dataset.csv (Open-Meteo) on 2026-12-13.
-The dip is smaller in that series (0.8\,$^\circ$C below 2017, against 1.7\,$^\circ$C in the NASA means), so this cross-check supports the direction of the anomaly but not its size.
-We did not investigate the cause. The rows of the cities of a same group are identical in the figure (for example Ifrane and Azrou), which illustrates the duplicated series discussed in the Data section.
-\begin{figure}[t]
+Fig.~\ref{fig:ml-heat} shows the yearly mean temperature of every city. The rows differ by climate: the mountain cities Midelt, Ifrane and Azrou are the coolest, and Zagora, Laayoune, Taroudant, Agadir and Dakhla are among the warmest. The rows of the cities of a same group are identical in the figure (for example Ifrane and Azrou), which illustrates the duplicated series described in Section~III-A.
+
+\begin{figure}[H]
 \centering
-\safeimg{fig_dash_trends.png}
-\caption{Yearly mean temperature (\textdegree C) of the 37 cities, 2001--2025.}
+\safeimg{fig_trends_heatmap.png}
+\caption{Yearly mean temperature (\textdegree C) of the 37 cities, 2001--2025. Cities are listed in alphabetical order, not grouped by climate.}
 \label{fig:ml-heat}
 \end{figure}
 
+One column of Fig.~\ref{fig:ml-heat}, the year 2018, is cooler for all cities (mean of the 37 city means: 17.31\,$^\circ$C in 2018 against 18.98\,$^\circ$C in 2017 and 18.32\,$^\circ$C in 2019). This is not specific to the gridded product: for Al Hoceima the NASA mean is 18.68\,$^\circ$C in 2018 against 19.27 in 2017 and 18.86 in 2019, and the Open-Meteo series obtained earlier for the same city shows a similar dip (17.51 against 18.27 and 18.07), that is 0.6 and 0.8\,$^\circ$C below 2017 respectively. The dip is larger inland (Fes: 2.7\,$^\circ$C below 2017; Marrakech: 2.6) than on the coast (Essaouira: 0.9). We did not investigate the cause.
+
 \subsection{Forecasting Accuracy}
-Table~\ref{tab:ml-metrics} reports the test results. Linear Regression obtained the lowest errors (MAE 0.324, RMSE 0.490), about 64\% and 63\% below the persistence baseline (0.893 and 1.309), and an RMSE about 34\% below the best tree model (GBT on 10\%, 0.739). Every model outperformed persistence. Training the trees on the full training set did not improve them: Random Forest went from RMSE 0.768 to 0.785 and GBT from 0.739 to 0.826. This comparison is not fully controlled, because the full-data runs used 20 instead of 30 trees or iterations, and no other hyperparameters were tested, so we draw no conclusion about the cause. A plausible reason for the strength of the linear model is that the next-hour temperature is almost a linear function of the current temperature and its recent lags; we did not test this explanation. Training times are reported in Table~\ref{tab:train}.
-\begin{table}[t]
+Table~\ref{tab:ml-metrics} reports the test results. Linear Regression obtained the lowest errors (MAE 0.324, RMSE 0.490), about 64\% and 63\% below the persistence baseline (0.893 and 1.309), and an RMSE about 34\% below the best tree model (GBT on 10\%, 0.739). Every model outperformed persistence. Training the trees on the full training set did not improve them: Random Forest went from RMSE 0.768 to 0.785 and GBT from 0.739 to 0.826. This comparison is not fully controlled, because the full-data runs used 20 instead of 30 trees or iterations, and no other hyperparameters were tested, so we draw no conclusion about the cause. A plausible reason for the strength of the linear model is that the next-hour temperature is almost a linear function of the current temperature and its recent lags; we did not test this explanation. Computed as the root of the mean per-city MSE, the Linear Regression RMSE over the 34 distinct series is 0.492\,$^\circ$C, against 0.490\,$^\circ$C on all 37 files.
+
+\begin{table}[H]
 \centering\small
 \caption{Test results 2021--2025 (next-hour temperature, $^\circ$C). Train = share of the 2001--2020 data.}
 \label{tab:ml-metrics}
@@ -187,33 +208,52 @@ GBT & 100\% & 0.9880 & 0.635 & 0.826\\
 \end{tabular}
 \end{table}
 
-\paragraph{Feature importance and per-city error.}
+\subsection{Model Training Time}
+Table~\ref{tab:train} reports fitting time only, with the training data cached beforehand. The 10\% and 100\% runs use different numbers of trees or iterations, so they are not a strict data-size comparison.
+
+\begin{table}[H]
+\centering
+\caption{MLlib training time in seconds (local mode, 2 cores), 3 runs}
+\label{tab:train}
+\begin{tabular}{lccc}
+\toprule
+Model & Train data & Mean & Std\\
+\midrule
+Linear Regression & 100\% & 21.6 & 2.6\\
+Random Forest (30 trees) & 10\% & 56.2 & 11.9\\
+GBT (30 iterations) & 10\% & 51.3 & 1.3\\
+Random Forest (20 trees) & 100\% & 313.2 & 5.1\\
+GBT (20 iterations) & 100\% & 458.6 & 3.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Feature Importance and Per-City Error}
 Feature importance (impurity-based, from the models trained on 10\% of the training set) is concentrated on the current temperature: 0.87 of the total for GBT and 0.34 for Random Forest. For Random Forest the next features are the temperature 24 hours earlier (0.21), 1 hour earlier (0.17), 168 hours (0.06), 48 hours (0.06) and 2 hours (0.06), that is the daily cycle and the recent past, while GBT gives small weights to the hour of day (0.04), the 3-hour change of humidity (0.02), the shortwave radiation (0.02) and the 24-hour standard deviation of temperature (0.01). Such importances are indicative only, since correlated features share importance. For Linear Regression the RMSE per city ranges from 0.177\,$^\circ$C (Dakhla) to 0.685\,$^\circ$C (Zagora); cities of a same group have identical values.
 
-Fig.~\ref{fig:ml-models} shows these results in the dashboard. Fig.~\ref{fig:ml-predict} shows, for Agadir over the last 14 days of the test set, the predictions of Linear Regression plotted against the observed values and the distribution of its errors, which is centred on zero with most errors within about 1\,$^\circ$C, and the one-hour prediction panel: at 2025-12-31 22:00 (local solar time) the observed temperature was 12.8\,$^\circ$C, the model predicted 12.4\,$^\circ$C for 23:00 and the observed value was 12.6\,$^\circ$C. This is a single example, the metrics of Table~\ref{tab:ml-metrics} are the evaluation.
+\subsection{Dashboard}
+The Streamlit dashboard presents the aggregates and the model results. Fig.~\ref{fig:ml-predict} shows, for Agadir over the last 14 days of the test set, the predictions of Linear Regression plotted against the observed values and the distribution of its errors, which is centred on zero with most errors within about 1\,$^\circ$C, and the one-hour prediction panel: at 2025-12-31 22:00 (local solar time) the observed temperature was 12.8\,$^\circ$C, the model predicted 12.4\,$^\circ$C for 23:00 and the observed value was 12.6\,$^\circ$C. This is a single example, the metrics of Table~\ref{tab:ml-metrics} are the evaluation.
 
-\begin{figure}[t]
-\centering
-\safeimg{fig_dash_models.png}
-\caption{Dashboard: comparison of the models. The training times shown here come from the single training run; repeated measurements are in Table~\ref{tab:train}.}
-\label{fig:ml-models}
-\end{figure}
-\begin{figure}[t]
-\centering
-\safeimg{fig_dash_predict.png}
-\caption{Dashboard: Linear Regression predictions against observed values (Agadir, last 14 days of the test set), error distribution, and the one-hour prediction panel (replay on held-out data).}
-\label{fig:ml-predict}
-\end{figure}
+\stripfig{fig_dash_predict.png}{0.62\textwidth}{Dashboard: Linear Regression predictions against observed values (Agadir, last 14 days of the test set), error distribution, and the one-hour prediction panel (replay on held-out data).}{fig:ml-predict}
 
-\paragraph{Comparison with the earlier project.}
-The earlier single-city project (Al Hoceima, scikit-learn Linear Regression, 2015--2025) obtained $R^2=0.970$, MAE $=0.700$ and MSE $=0.931$ (RMSE $0.965$). Our Linear Regression obtained $R^2=0.996$, MAE $=0.324$ and RMSE $=0.490$ on 37 cities. This comparison is indicative only: the data source, period, cities and features differ (our features include lags of 1 to 3 hours and the current values, while the earlier project used lags of 24 hours and more). % VERIFY the last clause against the earlier project code, or delete it.
+\subsection{Comparison with Published Work}
+Our warming estimate of 0.44~$^\circ$C per decade (2001--2025, gridded data) has the same sign as, and is larger than, the 0.33~$^\circ$C per decade that Driouech et al.~\cite{driouech2021} obtained from 30 stations over 1960--2016. The periods, the data type and the spatial sampling differ, so we do not interpret the difference as a disagreement. Likewise, the negative but mostly non-significant rainfall trends are consistent with their finding of predominantly negative but spatially less consistent precipitation tendencies.
+
+For the pipeline, Duffy et al.~\cite{duffy2012} also used simple aggregation operations (average, minimum, maximum, standard deviation) to evaluate MapReduce on climate data; we add a comparison with Hive and Spark and a single-node resource study on regional hourly data. For forecasting, we found no common benchmark for next-hour temperature in Morocco, and global medium-range models~\cite{ml_lam2023,ml_bi2023,ml_rasp2020} address a different horizon and scale, so absolute errors cannot be compared. Our results are therefore reported relative to the persistence baseline.
+
+\section{Limitations}
+\paragraph{Data} The data are reanalysis-based estimates and not station observations. Several cities share a grid cell (34 distinct series among the 37 cities). We kept all 37 files so that the dataset is exactly what the download produced and the models were not retrained, but the per-city results of cities of a same group are identical and are not independent evidence, and the global metrics count these groups more than once. Timestamps are in local solar time, derived from the longitude (15$^\circ$ bands), so they can differ by one to two hours from Morocco's legal time and between western and eastern cities. This is consistent within each city and does not affect the forecasting task, but it prevents an hour-by-hour comparison with sources that use legal time or UTC.
+
+\paragraph{Benchmarks} The scaling results use replicated single-city data, the platform is a single node, and the MapReduce tasks are Python processes while Hive and Spark run on the JVM.
+
+\paragraph{Models} The two tree experiments differ in sample size and in the number of trees, and no hyperparameter search was done. The forecast horizon is one hour, and the evaluation uses held-out observed data, it is not a live forecast.
 
 \section{Conclusion and Future Work}
-We built and evaluated an end-to-end Hadoop and Spark pipeline for 37 Moroccan cities over 2001--2025 on a single ARM node. MapReduce and Hive produced consistent daily, monthly and yearly aggregates, checked against pandas, and the yearly results show a mean warming of 0.44~$^\circ$C per decade, while the rainfall trends are not significant. For the next-hour temperature, Linear Regression (RMSE 0.490~$^\circ$C) clearly outperformed the persistence baseline (1.309~$^\circ$C) and the tree models we trained (0.739--0.826~$^\circ$C), which did not benefit from training on the full data in our setting. Spark in local mode was the fastest engine on the aggregation, and combining small input files reduced the MapReduce time on the real dataset by 44\%. These conclusions are limited by the gridded and partly duplicated data (34 distinct series), the replicated benchmark data, the single node and the absence of hyperparameter tuning.
+We built and evaluated an end-to-end Hadoop and Spark pipeline for 37 Moroccan cities over 2001--2025 on a single ARM node. MapReduce and Hive produced consistent daily, monthly and yearly aggregates, checked against pandas, and the yearly results show a mean warming of 0.44~$^\circ$C per decade, while the rainfall trends are not significant. For the next-hour temperature, Linear Regression (RMSE 0.490~$^\circ$C) clearly outperformed the persistence baseline (1.309~$^\circ$C) and the tree models we trained (0.739--0.826~$^\circ$C), which did not benefit from training on the full data in our setting. Spark in local mode was the fastest engine on the aggregation, and combining small input files reduced the MapReduce time on the real dataset by 44\%. These conclusions must be read together with the limitations of Section~VI.
 
-\textbf{Limitations.} The data are reanalysis-based estimates, several cities share a grid cell (34 distinct series among the 37 cities), and the timestamps are in local solar time and not in Morocco's legal time. The two tree experiments differ in sample size and in the number of trees, and no hyperparameter search was done. The forecast horizon is one hour, and the evaluation uses held-out observed data, it is not a live forecast.
+Future work includes hyperparameter tuning of the tree models, longer horizons, station observations, removal of duplicated grid cells, a multi-node cluster, and a live data feed (for example with Kafka) to turn the evaluation into a real-time forecast.
 
-\textbf{Future work.} Hyperparameter tuning of the tree models, longer horizons, station observations, removal of duplicated grid cells, a multi-node cluster, and a live data feed (for example with Kafka) to turn the evaluation into a real-time forecast.
+% TODO (authors): add a code and data availability statement (repository URL) before submission.
 
 \begin{thebibliography}{99}
 \bibitem{hdfs} K. Shvachko, H. Kuang, S. Radia, and R. Chansler, ``The Hadoop distributed file system,'' in \emph{Proc. IEEE MSST}, 2010, pp. 1--10.
@@ -233,5 +273,8 @@ We built and evaluated an end-to-end Hadoop and Spark pipeline for 37 Moroccan c
 \bibitem{power} NASA Langley Research Center, ``POWER Hourly API.'' [Online]. Available: \url{https://power.larc.nasa.gov/docs/services/api/temporal/hourly/} (accessed Dec. 12, 2026).
 \bibitem{ml_openmeteo} P. Zippenfenig, ``Open-Meteo.com weather API,'' Zenodo, 2023, doi: 10.5281/zenodo.7970649.
 \bibitem{yarn} V. K. Vavilapalli \emph{et al.}, ``Apache Hadoop YARN: Yet another resource negotiator,'' in \emph{Proc. ACM SoCC}, 2013, Art. no. 5.
+\bibitem{duffy2012} D. Q. Duffy, J. L. Schnase, J. H. Thompson, S. M. Freeman, and T. L. Clune, ``Preliminary evaluation of MapReduce for high-performance climate data analysis,'' presented at the 28th IEEE Conf. Massive Data Storage (MSST), Pacific Grove, CA, USA, Apr. 2012, NASA Rep. GSFC.CP.6024.2012.
+\bibitem{swe2019} T. T. Swe, P. Phyu, and S. P. P. Thein, ``Weather prediction model using random forest algorithm and Apache Spark,'' \emph{Int. J. Trend Sci. Res. Develop.}, vol. 3, no. 6, pp. 549--552, 2019.
+\bibitem{driouech2021} F. Driouech \emph{et al.}, ``Recent observed country-wide climate trends in Morocco,'' \emph{Int. J. Climatol.}, vol. 41, no. S1, pp. E855--E874, 2021, doi: 10.1002/joc.6734.
 \end{thebibliography}
 \end{document}
