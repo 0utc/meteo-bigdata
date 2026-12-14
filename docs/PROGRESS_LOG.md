@@ -69,10 +69,9 @@
 | YARN ResourceManager UI | 8088 | running |
 | Streamlit dashboard | 8501 | running (tmux session dash, user bilal) |
 ### Task status summary
-See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 done, B4 and B6 in progress.
+See `TASKS.md`. O1-O6 and B1-B4, B6 done. S2 done. S1, S3, S4 (final article) in progress, S5-S6 todo. B5 dropped (future work).
 
 ### Open issues / blockers
-- O5 scripts need updating for the new data (deleted alhoceima.csv, city is now the last column).
 - Hadoop services must be started by hand after a reboot.
 
 ---
@@ -370,3 +369,15 @@ See `TASKS.md`. O1-O4 done, O5 in progress (MLlib timing to re-measure). B1-B3 d
 **Next / handoff:**
 - Bilal: merge `article/ml_parts.tex` into the article `main.tex`, fill the red TODOs, take the dashboard screenshots.
 - Oussama: nothing new is required from Bilal's side; the dashboard keeps using `/meteo/output/mr/year` (if the MapReduce output is regenerated, run the getmerge command above and restart the dashboard).
+
+### 2026-12-14 | Oussama | S2 (repo cleanup)
+**Done:**
+- README: dashboard section, `b3c_predictions.py` step, dashboard dependencies. `dashboard/requirements.txt` added, real page icon in `app.py`.
+- `ingestion/collect_nasa_hourly.py`: English docstring, removed the leftover [:60] hack (comments only, no change of results).
+
+**Found / decisions:**
+- Article review fixes (headings, Fig. 1 arrows, 2018 cross-check, figure layout) are being finished and will be pushed separately.
+
+**Next / handoff:**
+- Oussama: finish the article, S5 demo backup, S6 submission package.
+- Bilal: confirm the earlier project's R2 (0.9699) in the PFE notebook; confirm `b3c_predictions.py` is pushed.

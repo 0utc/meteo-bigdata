@@ -113,7 +113,7 @@
 | ID | Task | Status |
 |---|---|---|
 | S1 | Architecture diagram (final version) | todo |
-| S2 | README with install and run instructions | in progress |
+| S2 | README with install and run instructions | done |
 | S3 | Abstract, Keywords, Conclusion and Future Work | todo |
 | S4 | Final proofreading, references check, page limit (10 pages) | todo |
 | S5 | Slides and demo rehearsal | todo |
