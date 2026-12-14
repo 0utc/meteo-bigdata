@@ -34,7 +34,7 @@ px.defaults.template = "plotly_dark"
 px.defaults.color_discrete_sequence = COLORS
 px.defaults.color_continuous_scale = SCALE
 
-st.set_page_config(page_title="Morocco weather", page_icon="️", layout="wide")
+st.set_page_config(page_title="Morocco weather", page_icon="🌦️", layout="wide")
 st.markdown(f"""
 <style>
 .hero {{background: linear-gradient(120deg, {P[0]}, {P[1]} 55%, {P[2]}); padding: 26px 32px;

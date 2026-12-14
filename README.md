@@ -12,7 +12,7 @@ NASA POWER hourly data, 2001-2025, 37 cities, 8,108,328 rows (about 574 MB), tim
 
 Tested on one Ubuntu 24.04 aarch64 server (2 OCPU, 12 GB RAM) with Java 8, Hadoop 3.3.6 (pseudo-distributed, replication 1), Hive 3.1.3, Spark 3.5.10 and Python 3.12.3. Hadoop is in `/opt/hadoop`.
 
-Python packages: `requests`, `pandas`, `numpy`, `matplotlib`.
+Python packages: `requests`, `pandas`, `numpy`, `matplotlib`; dashboard only: `streamlit`, `plotly` (see `dashboard/requirements.txt`).
 
 ## Layout
 
@@ -73,6 +73,7 @@ Results are written to `hive/results/*.tsv`. The metastore is embedded Derby: on
 spark-submit --master "local[2]" --driver-memory 3g spark_ml/b2_features.py
 spark-submit --master "local[2]" --driver-memory 3g spark_ml/b3_models.py
 spark-submit --master "local[2]" --driver-memory 3g spark_ml/b3b_full.py
+spark-submit --master "local[2]" --driver-memory 3g spark_ml/b3c_predictions.py   # predictions of all 5 models
 ```
 Train: 2001-2020. Test: 2021-2025 (chronological, not shuffled). Models are saved in `/meteo/models`, metrics in `/meteo/output/ml`. These scripts overwrite previous outputs.
 
@@ -108,4 +109,14 @@ NameNode: http://localhost:9870, YARN: http://localhost:8088.
 
 ## Dashboard
 
-Streamlit dashboard in `dashboard/`, in progress. Run instructions will be added here.
+The app reads small files from `~/dashboard_data/`. Export them from HDFS, then start it:
+```bash
+mkdir -p ~/dashboard_data
+for n in metrics metrics_full predictions_all by_city_all importances; do
+  hdfs dfs -getmerge /meteo/output/ml/$n ~/dashboard_data/$n.csv
+done
+hdfs dfs -getmerge /meteo/output/mr/year ~/dashboard_data/year.tsv
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py --server.port 8501
+```
+Open http://localhost:8501 through the SSH tunnel above. Files are reloaded when they change.
