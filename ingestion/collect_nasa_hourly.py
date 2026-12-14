@@ -1,9 +1,9 @@
 """
 collect_nasa_hourly.py
-Collecte des données météorologiques HORAIRES uniquement pour le MAROC (2001-2025).
-- 40 paramètres météo (2 requêtes de 20 paramètres par ville/an) + 8 métadonnées = 48 colonnes.
-- 100 villes marocaines × 25 ans (2001-2025) ≈ 21,9 millions de lignes ≈ 5,3 Go.
-- Reprise automatique grâce au fichier .done.
+Hourly NASA POWER download for Moroccan cities, 2001-2025 (40 parameters are
+downloaded, 9 are used by clean_nasa.py). 2 requests per city and year.
+Resumes where it stopped through the .done checkpoint file.
+Final dataset: 37 cities, 8,108,328 rows after cleaning.
 """
 
 import csv
@@ -65,7 +65,7 @@ ALL_WEATHER_PARAMS = PARAMS_BATCH_1 + PARAMS_BATCH_2
 
 
 CITIES = {
-    # --- Vos 40 villes ---
+    # 38 cities; Tan-Tan was later excluded by clean_nasa.py (incomplete download)
     "Casablanca": (33.57, -7.59), "Rabat": (34.02, -6.84),
     "Fes": (34.03, -5.00), "Marrakech": (31.63, -8.01),
     "Tanger": (35.76, -5.80), "Agadir": (30.42, -9.60),
@@ -170,9 +170,7 @@ def main():
         if not file_exists:
             writer.writeheader()
 
-# this is new line i changed to Complete from what i stopped into 60 CITIES AND skip the last 40 cities
-        for city, (lat, lon) in list(CITIES.items())[:60]:
-            # end here
+        for city, (lat, lon) in CITIES.items():
             for year in range(START_YEAR, END_YEAR + 1):
                 key = f"{city}|{year}"
                 if key in done:
