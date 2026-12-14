@@ -396,3 +396,13 @@ See `TASKS.md`. O1-O6, B1-B4, B6 and S1-S4 done. S5 (demo backup, slides) and S6
 **Next / handoff:**
 - Oussama: S5 (demo backup on laptop, slides), S6 (submission package).
 - Bilal: nothing pending, his work is complete.
+
+### 2026-12-14 | Oussama | O6, S4
+**Done:**
+- Final review of article/main.tex: 2018 wording, YARN sentence, humidity/precipitation results, reference order, code and data availability statement.
+
+**Found / decisions:**
+- Result numbers re-checked against hive/results and HDFS outputs: all match. No missing temperatures (8,108,328 valid readings).
+
+**Next / handoff:**
+- Oussama: rebuild article.pdf, S5 (slides, demo backup), S6 (submission package).
