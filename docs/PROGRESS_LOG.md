@@ -69,7 +69,7 @@
 | YARN ResourceManager UI | 8088 | running |
 | Streamlit dashboard | 8501 | running (tmux session dash, user bilal) |
 ### Task status summary
-See `TASKS.md`. O1-O6 and B1-B4, B6 done. S2 done. S1, S3, S4 (final article) in progress, S5-S6 todo. B5 dropped (future work).
+See `TASKS.md`. O1-O6, B1-B4, B6 and S1-S4 done. S5 (demo backup, slides) and S6 (submission package) todo. B5 dropped (future work).
 
 ### Open issues / blockers
 - Hadoop services must be started by hand after a reboot.
@@ -380,4 +380,19 @@ See `TASKS.md`. O1-O6 and B1-B4, B6 done. S2 done. S1, S3, S4 (final article) in
 
 **Next / handoff:**
 - Oussama: finish the article, S5 demo backup, S6 submission package.
-- Bilal: confirm the earlier project's R2 (0.9699) in the PFE notebook; confirm `b3c_predictions.py` is pushed.
+- Bilal: nothing pending, his work is complete.
+
+### 2026-12-14 | Oussama | S1, S2, S3, S4 (final article and repo cleanup)
+**Done:**
+- Article finished and pushed: shorter abstract, gap statement and outline in the Introduction, Related Work in three subsections (added Duffy et al., Swe et al., Driouech et al.), Data trimmed to description, evaluation protocol in Section IV, single Limitations section, floats pinned, Fig. 3 heatmap regenerated (`article/make_fig_trends.py`), dashboard-models figure removed, uncited comparison with the earlier project removed.
+- README: dashboard section, `b3c_predictions.py` step, dashboard dependencies. `dashboard/requirements.txt` added, real page icon in `app.py`.
+- `ingestion/collect_nasa_hourly.py`: English docstring, removed the leftover [:60] hack (comments only, no change of results).
+- `spark_ml/b3c_predictions.py` copied from /home/bilal (it had never been pushed), header comment added, committed.
+
+**Found / decisions:**
+- TASKS.md: S1-S4 set to done.
+- Article is within the 10-page limit.
+
+**Next / handoff:**
+- Oussama: S5 (demo backup on laptop, slides), S6 (submission package).
+- Bilal: nothing pending, his work is complete.
