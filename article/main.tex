@@ -74,7 +74,7 @@ Nine variables are kept and renamed to the Open-Meteo conventions: temperature a
 Because the product is gridded, nearby cities can share the same values. A checksum comparison of the timestamps and the nine variables of the 37 files shows that Azrou and Ifrane, and likewise Berrechid, Casablanca and Mohammedia, have identical hourly values for all weather variables, which leaves 34 distinct series. All 37 files were kept; the consequences are discussed in Section~VI.
 
 \subsection{Architecture}
-Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, outputs and models. YARN~\cite{yarn} schedules the MapReduce, Hive and Spark jobs. The dashboard reads the MapReduce yearly output and the Spark ML outputs; Hive results are exported as TSV files for the analysis.
+Fig.~\ref{fig:arch} shows the data flow. HDFS holds raw and cleaned data, outputs and models. YARN~\cite{yarn} schedules the MapReduce and Hive jobs and the Spark-on-YARN benchmark; the machine learning scripts run in Spark local mode. The dashboard reads the MapReduce yearly output and the Spark ML outputs; Hive results are exported as TSV files for the analysis.
 
 \begin{figure}[H]
 \centering
@@ -176,7 +176,9 @@ We average the yearly Hive results over the 34 distinct series and fit a least-s
 
 Rainfall shows high year-to-year variability, from 236~mm (2023) to 727~mm (2010) on average. Its trend of $-21$~mm per decade is not significant ($p=0.55$): 24 series decrease, 10 increase, and only 2 trends are significant. The number of rainy days decreases in all series (on average $-4.1$ per decade), but the trend of the average is not significant either ($p=0.24$). These results describe a gridded product over 25 years; the tests ignore autocorrelation and multiple testing, so they are indications and not climate attribution.
 
-Fig.~\ref{fig:ml-heat} shows the yearly mean temperature of every city. The rows differ by climate: the mountain cities Midelt, Ifrane and Azrou are the coolest, and Zagora, Laayoune, Taroudant, Agadir and Dakhla are among the warmest. The rows of the cities of a same group are identical in the figure (for example Ifrane and Azrou), which illustrates the duplicated series described in Section~III-A.
+Humidity and precipitation also differ strongly between cities. Over 2001--2025, mean relative humidity ranges from 29.5\% (Zagora) to 81.3\% (Dakhla), and mean annual precipitation from about 80~mm (Zagora) to 845~mm (Chefchaouen).
+
+Fig.~\ref{fig:ml-heat} shows the yearly mean temperature of every city. The rows differ by climate: the mountain cities Midelt, Ifrane and Azrou are the coolest, and Zagora, Laayoune, Taroudant, Agadir and Dakhla are among the warmest. The rows of the cities of the same group are identical in the figure (for example Ifrane and Azrou), which illustrates the duplicated series described in Section~III-A.
 
 \begin{figure}[H]
 \centering
@@ -185,7 +187,7 @@ Fig.~\ref{fig:ml-heat} shows the yearly mean temperature of every city. The rows
 \label{fig:ml-heat}
 \end{figure}
 
-One column of Fig.~\ref{fig:ml-heat}, the year 2018, is cooler for all cities (mean of the 37 city means: 17.31\,$^\circ$C in 2018 against 18.98\,$^\circ$C in 2017 and 18.32\,$^\circ$C in 2019). This is not specific to the gridded product: for Al Hoceima the NASA mean is 18.68\,$^\circ$C in 2018 against 19.27 in 2017 and 18.86 in 2019, and the Open-Meteo series obtained earlier for the same city shows a similar dip (17.51 against 18.27 and 18.07), that is 0.6 and 0.8\,$^\circ$C below 2017 respectively. The dip is larger inland (Fes: 2.7\,$^\circ$C below 2017; Marrakech: 2.6) than on the coast (Essaouira: 0.9). We did not investigate the cause.
+One column of Fig.~\ref{fig:ml-heat}, the year 2018, is cooler for all cities (mean of the 37 city means: 17.31\,$^\circ$C in 2018 against 18.98\,$^\circ$C in 2017 and 18.32\,$^\circ$C in 2019). This is not specific to NASA POWER: for Al Hoceima the NASA mean is 18.68\,$^\circ$C in 2018 against 19.27 in 2017 and 18.86 in 2019, and the Open-Meteo series obtained earlier for the same city, also a reanalysis-based product, shows a similar dip (17.51 against 18.27 and 18.07), that is 0.6 and 0.8\,$^\circ$C below 2017 respectively. The dip is larger inland (Fes: 2.7\,$^\circ$C below 2017; Marrakech: 2.6) than on the coast (Essaouira: 0.9). We did not investigate the cause.
 
 \subsection{Forecasting Accuracy}
 Table~\ref{tab:ml-metrics} reports the test results. Linear Regression obtained the lowest errors (MAE 0.324, RMSE 0.490), about 64\% and 63\% below the persistence baseline (0.893 and 1.309), and an RMSE about 34\% below the best tree model (GBT on 10\%, 0.739). Every model outperformed persistence. Training the trees on the full training set did not improve them: Random Forest went from RMSE 0.768 to 0.785 and GBT from 0.739 to 0.826. This comparison is not fully controlled, because the full-data runs used 20 instead of 30 trees or iterations, and no other hyperparameters were tested, so we draw no conclusion about the cause. A plausible reason for the strength of the linear model is that the next-hour temperature is almost a linear function of the current temperature and its recent lags; we did not test this explanation. Computed as the root of the mean per-city MSE, the Linear Regression RMSE over the 34 distinct series is 0.492\,$^\circ$C, against 0.490\,$^\circ$C on all 37 files.
@@ -229,7 +231,7 @@ GBT (20 iterations) & 100\% & 458.6 & 3.7\\
 \end{table}
 
 \subsection{Feature Importance and Per-City Error}
-Feature importance (impurity-based, from the models trained on 10\% of the training set) is concentrated on the current temperature: 0.87 of the total for GBT and 0.34 for Random Forest. For Random Forest the next features are the temperature 24 hours earlier (0.21), 1 hour earlier (0.17), 168 hours (0.06), 48 hours (0.06) and 2 hours (0.06), that is the daily cycle and the recent past, while GBT gives small weights to the hour of day (0.04), the 3-hour change of humidity (0.02), the shortwave radiation (0.02) and the 24-hour standard deviation of temperature (0.01). Such importances are indicative only, since correlated features share importance. For Linear Regression the RMSE per city ranges from 0.177\,$^\circ$C (Dakhla) to 0.685\,$^\circ$C (Zagora); cities of a same group have identical values.
+Feature importance (impurity-based, from the models trained on 10\% of the training set) is concentrated on the current temperature: 0.87 of the total for GBT and 0.34 for Random Forest. For Random Forest the next features are the temperature 24 hours earlier (0.21), 1 hour earlier (0.17), 168 hours (0.06), 48 hours (0.06) and 2 hours (0.06), that is the daily cycle and the recent past, while GBT gives small weights to the hour of day (0.04), the 3-hour change of humidity (0.02), the shortwave radiation (0.02) and the 24-hour standard deviation of temperature (0.01). Such importances are indicative only, since correlated features share importance. For Linear Regression the RMSE per city ranges from 0.177\,$^\circ$C (Dakhla) to 0.685\,$^\circ$C (Zagora); cities of the same group have identical values.
 
 \subsection{Dashboard}
 The Streamlit dashboard presents the aggregates and the model results. Fig.~\ref{fig:ml-predict} shows, for Agadir over the last 14 days of the test set, the predictions of Linear Regression plotted against the observed values and the distribution of its errors, which is centred on zero with most errors within about 1\,$^\circ$C, and the one-hour prediction panel: at 2025-12-31 22:00 (local solar time) the observed temperature was 12.8\,$^\circ$C, the model predicted 12.4\,$^\circ$C for 23:00 and the observed value was 12.6\,$^\circ$C. This is a single example, the metrics of Table~\ref{tab:ml-metrics} are the evaluation.
@@ -242,7 +244,7 @@ Our warming estimate of 0.44~$^\circ$C per decade (2001--2025, gridded data) has
 For the pipeline, Duffy et al.~\cite{duffy2012} also used simple aggregation operations (average, minimum, maximum, standard deviation) to evaluate MapReduce on climate data; we add a comparison with Hive and Spark and a single-node resource study on regional hourly data. For forecasting, we found no common benchmark for next-hour temperature in Morocco, and global medium-range models~\cite{ml_lam2023,ml_bi2023,ml_rasp2020} address a different horizon and scale, so absolute errors cannot be compared. Our results are therefore reported relative to the persistence baseline.
 
 \section{Limitations}
-\paragraph{Data} The data are reanalysis-based estimates and not station observations. Several cities share a grid cell (34 distinct series among the 37 cities). We kept all 37 files so that the dataset is exactly what the download produced and the models were not retrained, but the per-city results of cities of a same group are identical and are not independent evidence, and the global metrics count these groups more than once. Timestamps are in local solar time, derived from the longitude (15$^\circ$ bands), so they can differ by one to two hours from Morocco's legal time and between western and eastern cities. This is consistent within each city and does not affect the forecasting task, but it prevents an hour-by-hour comparison with sources that use legal time or UTC.
+\paragraph{Data} The data are reanalysis-based estimates and not station observations. Several cities share a grid cell (34 distinct series among the 37 cities). We kept all 37 files so that the dataset is exactly what the download produced and the models were not retrained, but the per-city results of cities of the same group are identical and are not independent evidence, and the global metrics count these groups more than once. Timestamps are in local solar time, derived from the longitude (15$^\circ$ bands), so they can differ by one to two hours from Morocco's legal time and between western and eastern cities. This is consistent within each city and does not affect the forecasting task, but it prevents an hour-by-hour comparison with sources that use legal time or UTC.
 
 \paragraph{Benchmarks} The scaling results use replicated single-city data, the platform is a single node, and the MapReduce tasks are Python processes while Hive and Spark run on the JVM.
 
@@ -253,7 +255,8 @@ We built and evaluated an end-to-end Hadoop and Spark pipeline for 37 Moroccan c
 
 Future work includes hyperparameter tuning of the tree models, longer horizons, station observations, removal of duplicated grid cells, a multi-node cluster, and a live data feed (for example with Kafka) to turn the evaluation into a real-time forecast.
 
-% TODO (authors): add a code and data availability statement (repository URL) before submission.
+\section*{Code and Data Availability}
+The source code and run instructions are available at \url{https://github.com/0utc/meteo-bigdata}. The data files are not stored in the repository; the multi-city data can be downloaded from NASA POWER~\cite{power} with the provided scripts.
 
 \begin{thebibliography}{99}
 \bibitem{hdfs} K. Shvachko, H. Kuang, S. Radia, and R. Chansler, ``The Hadoop distributed file system,'' in \emph{Proc. IEEE MSST}, 2010, pp. 1--10.
@@ -261,6 +264,8 @@ Future work includes hyperparameter tuning of the tree models, longer horizons, 
 \bibitem{hive} A. Thusoo \emph{et al.}, ``Hive: A warehousing solution over a map-reduce framework,'' \emph{Proc. VLDB Endow.}, vol. 2, no. 2, pp. 1626--1629, 2009.
 \bibitem{spark} M. Zaharia \emph{et al.}, ``Apache Spark: A unified engine for big data processing,'' \emph{Commun. ACM}, vol. 59, no. 11, pp. 56--65, 2016.
 \bibitem{mllib} X. Meng \emph{et al.}, ``MLlib: Machine learning in Apache Spark,'' \emph{J. Mach. Learn. Res.}, vol. 17, no. 34, pp. 1--7, 2016.
+\bibitem{duffy2012} D. Q. Duffy, J. L. Schnase, J. H. Thompson, S. M. Freeman, and T. L. Clune, ``Preliminary evaluation of MapReduce for high-performance climate data analysis,'' presented at the 28th IEEE Conf. Massive Data Storage (MSST), Pacific Grove, CA, USA, Apr. 2012, NASA Rep. GSFC.CP.6024.2012.
+\bibitem{swe2019} T. T. Swe, P. Phyu, and S. P. P. Thein, ``Weather prediction model using random forest algorithm and Apache Spark,'' \emph{Int. J. Trend Sci. Res. Develop.}, vol. 3, no. 6, pp. 549--552, 2019.
 \bibitem{ml_breiman2001} L. Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, 2001.
 \bibitem{ml_friedman2001} J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \emph{Ann. Statist.}, vol. 29, no. 5, pp. 1189--1232, 2001.
 \bibitem{ml_chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. 22nd ACM SIGKDD}, 2016, pp. 785--794.
@@ -270,11 +275,9 @@ Future work includes hyperparameter tuning of the tree models, longer horizons, 
 \bibitem{ml_rasp2020} S. Rasp \emph{et al.}, ``WeatherBench: A benchmark data set for data-driven weather forecasting,'' \emph{J. Adv. Model. Earth Syst.}, vol. 12, no. 11, Art. no. e2020MS002203, 2020.
 \bibitem{ml_hersbach2020} H. Hersbach \emph{et al.}, ``The ERA5 global reanalysis,'' \emph{Q. J. R. Meteorol. Soc.}, vol. 146, no. 730, pp. 1999--2049, 2020.
 \bibitem{ml_gelaro2017} R. Gelaro \emph{et al.}, ``The Modern-Era Retrospective Analysis for Research and Applications, Version 2 (MERRA-2),'' \emph{J. Climate}, vol. 30, no. 14, pp. 5419--5454, 2017.
+\bibitem{driouech2021} F. Driouech \emph{et al.}, ``Recent observed country-wide climate trends in Morocco,'' \emph{Int. J. Climatol.}, vol. 41, no. S1, pp. E855--E874, 2021, doi: 10.1002/joc.6734.
 \bibitem{power} NASA Langley Research Center, ``POWER Hourly API.'' [Online]. Available: \url{https://power.larc.nasa.gov/docs/services/api/temporal/hourly/} (accessed Dec. 12, 2026).
 \bibitem{ml_openmeteo} P. Zippenfenig, ``Open-Meteo.com weather API,'' Zenodo, 2023, doi: 10.5281/zenodo.7970649.
 \bibitem{yarn} V. K. Vavilapalli \emph{et al.}, ``Apache Hadoop YARN: Yet another resource negotiator,'' in \emph{Proc. ACM SoCC}, 2013, Art. no. 5.
-\bibitem{duffy2012} D. Q. Duffy, J. L. Schnase, J. H. Thompson, S. M. Freeman, and T. L. Clune, ``Preliminary evaluation of MapReduce for high-performance climate data analysis,'' presented at the 28th IEEE Conf. Massive Data Storage (MSST), Pacific Grove, CA, USA, Apr. 2012, NASA Rep. GSFC.CP.6024.2012.
-\bibitem{swe2019} T. T. Swe, P. Phyu, and S. P. P. Thein, ``Weather prediction model using random forest algorithm and Apache Spark,'' \emph{Int. J. Trend Sci. Res. Develop.}, vol. 3, no. 6, pp. 549--552, 2019.
-\bibitem{driouech2021} F. Driouech \emph{et al.}, ``Recent observed country-wide climate trends in Morocco,'' \emph{Int. J. Climatol.}, vol. 41, no. S1, pp. E855--E874, 2021, doi: 10.1002/joc.6734.
 \end{thebibliography}
 \end{document}
