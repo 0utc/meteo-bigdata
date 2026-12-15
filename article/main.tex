@@ -151,7 +151,7 @@ Spark local[2] & 19.0 (0.1) & 27.4 (0.5) & 37.9 (0.5)\\
 \end{figure}
 
 \subsection{Real Dataset and Small Files}
-On the real data (Table~\ref{tab:real}), MapReduce is slower than on the larger 1~GB replicated set. By default it created one map task for each of the 37 files. Combining files with \texttt{CombineTextInputFormat} (maximum split 128~MB) reduced the map tasks to 5 and the mean time from 193.0~s to 107.5~s (1.8 times faster). The number and size of files therefore can matter as much as the total volume. The speedup of Spark from one to two cores is 1.26.
+On the real data (Table~\ref{tab:real}), MapReduce is slower than on the larger 1~GB replicated set. By default it created one map task for each of the 37 files. Combining files with \texttt{CombineTextInputFormat} (maximum split 128~MB) reduced the map tasks to 5 and the mean time from 193.0~s to 107.5~s (1.8 times faster). Hive, by comparison, ran only 3 map tasks on the same 37 files. The number and size of files therefore can matter as much as the total volume. The speedup of Spark from one to two cores is 1.26.
 
 \begin{table}[H]
 \centering
