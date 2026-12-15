@@ -29,7 +29,7 @@ PARAMS_BATCH_1 = [
     "WD10M",              # Direction du vent à 10m (°)
     "WS50M",              # Vitesse du vent à 50m (m/s)
     "WD50M",              # Direction du vent à 50m (°)
-    "ALLSKY_SFC_SW_DWN",  # Rayonnement solaire global (W/m²)
+    "ALLSKY_SFC_SW_DWN",  # Rayonnement solaire global (MJ/m²/h)
     "CLRSKY_SFC_SW_DWN",  # Rayonnement ciel clair (W/m²)
     "ALLSKY_SFC_LW_DWN",  # Rayonnement infrarouge descendant (W/m²)
     "CLOUD_AMT",          # Couverture nuageuse (%)
